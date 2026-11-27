@@ -1,0 +1,92 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import NavBar from '../../components/NavBar';
+
+export default function VehiclesPage() {
+
+  const [vehicles, setVehicles] =
+    useState<any[]>([]);
+
+  useEffect(() => {
+
+    const token =
+      localStorage.getItem('token');
+
+    fetch(
+      'https://dealer-erp-production.up.railway.app/vehicles',
+      {
+        headers: {
+          Authorization:
+            `Bearer ${token}`,
+        },
+      },
+    )
+      .then((r) => r.json())
+      .then(setVehicles);
+
+  }, []);
+
+  return (
+    <>
+      <NavBar />
+
+      <main className="min-h-screen bg-gray-100 p-10">
+
+        <div className="flex justify-between items-center mb-6">
+
+          <h1 className="text-4xl font-bold">
+            Vehicles
+          </h1>
+
+          <Link
+            href="/vehicles/new"
+            className="bg-green-600 text-white px-4 py-2 rounded"
+          >
+            + New Vehicle
+          </Link>
+
+        </div>
+
+        <div className="space-y-4">
+
+          {vehicles.map((v) => (
+
+            <div
+              key={v.id}
+              className="bg-white rounded shadow p-6"
+            >
+
+              <div className="text-xl font-bold text-blue-600">
+                {v.stock_no}
+              </div>
+
+              <p>
+                Chassis: {v.chassis_no}
+              </p>
+
+              <p>
+                Status: {v.status}
+              </p>
+
+              <p>
+                Purchase Price:
+                RM {v.purchase_price ?? '-'}
+              </p>
+
+              <p>
+                Selling Price:
+                RM {v.selling_price ?? '-'}
+              </p>
+
+            </div>
+
+          ))}
+
+        </div>
+
+      </main>
+    </>
+  );
+}
