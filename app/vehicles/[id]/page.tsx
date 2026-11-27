@@ -1,9 +1,10 @@
 'use client';
 
+import { Suspense } from 'react';
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 
-export default function VehiclePage() {
+function VehicleDetails() {
 
   const params = useParams();
 
@@ -11,6 +12,9 @@ export default function VehiclePage() {
     useState<any>(null);
 
   useEffect(() => {
+
+    if (!params?.id)
+      return;
 
     const token =
       localStorage.getItem('token');
@@ -54,31 +58,51 @@ export default function VehiclePage() {
         </p>
 
         <p>
-          Purchase Price: RM {data.purchase_price}
+          Purchase Price:
+          RM {data.purchase_price}
         </p>
 
         <p>
-          Labour Cost: RM {data.labour_cost}
+          Labour Cost:
+          RM {data.labour_cost}
         </p>
 
         <p>
-          Parts Cost: RM {data.parts_cost}
+          Parts Cost:
+          RM {data.parts_cost}
         </p>
 
         <p>
-          Total Cost: RM {data.total_cost}
+          Total Cost:
+          RM {data.total_cost}
         </p>
 
         <p>
-          Sale Price: RM {data.sale_price}
+          Sale Price:
+          RM {data.sale_price}
         </p>
 
         <p className="text-green-600 font-bold">
-          Gross Profit: RM {data.gross_profit}
+          Gross Profit:
+          RM {data.gross_profit}
         </p>
 
       </div>
 
     </main>
+  );
+}
+
+export default function VehiclePage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="p-10">
+          Loading...
+        </div>
+      }
+    >
+      <VehicleDetails />
+    </Suspense>
   );
 }
