@@ -3,7 +3,7 @@ import LogoutButton from './LogoutButton';
 
 export default function NavBar() {
   return (
-    <nav className="bg-blue-700 text-white p-4">
+    <nav className="bg-slate-800 text-white p-4">
 
       <div className="flex gap-6 items-center">
 

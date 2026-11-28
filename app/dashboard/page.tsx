@@ -80,7 +80,7 @@ export default function Dashboard() {
     <>
       <NavBar />
 
-      <main className="p-10 min-h-screen bg-gray-100">
+      <main className="p-10 min-h-screen bg-slate-50">
 
         <h1 className="text-4xl font-bold mb-8">
           Wangsa Auto Trading ERP
@@ -88,13 +88,13 @@ export default function Dashboard() {
 
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
 
-          <Link href="/vehicles" className="bg-white p-6 rounded shadow block hover:bg-blue-50 transition"><h2 className="font-bold">Vehicles</h2><p className="text-4xl">{vehicles.length}</p></Link>
+          <Link href="/vehicles" className="bg-white p-6 rounded-lg border border-gray-200 shadow-md hover:shadow-lg transition block hover:bg-blue-50 transition"><h2 className="font-bold">Vehicles</h2><p className="text-4xl">{vehicles.length}</p></Link>
 
-          <Link href="/workshop" className="bg-white p-6 rounded shadow block hover:bg-blue-50 transition"><h2 className="font-bold">Workshop Jobs</h2><p className="text-4xl">{jobs.length}</p></Link>
+          <Link href="/workshop" className="bg-white p-6 rounded-lg border border-gray-200 shadow-md hover:shadow-lg transition block hover:bg-blue-50 transition"><h2 className="font-bold">Workshop Jobs</h2><p className="text-4xl">{jobs.length}</p></Link>
 
-          <Link href="/sales" className="bg-white p-6 rounded shadow block hover:bg-blue-50 transition"><h2 className="font-bold">Quotations</h2><p className="text-4xl">{quotations.length}</p></Link>
+          <Link href="/sales" className="bg-white p-6 rounded-lg border border-gray-200 shadow-md hover:shadow-lg transition block hover:bg-blue-50 transition"><h2 className="font-bold">Quotations</h2><p className="text-4xl">{quotations.length}</p></Link>
 
-          <div className="bg-white p-6 rounded shadow">
+          <div className="bg-white p-6 rounded-lg border border-gray-200 shadow-md hover:shadow-lg transition">
             <h2 className="font-bold">
               Purchase Cost
             </h2>
@@ -104,7 +104,7 @@ export default function Dashboard() {
             </p>
           </div>
 
-          <div className="bg-white p-6 rounded shadow">
+          <div className="bg-white p-6 rounded-lg border border-gray-200 shadow-md hover:shadow-lg transition">
             <h2 className="font-bold">
               Gross Profit
             </h2>
@@ -114,7 +114,7 @@ export default function Dashboard() {
             </p>
           </div>
 
-          <div className="bg-white p-6 rounded shadow">
+          <div className="bg-white p-6 rounded-lg border border-gray-200 shadow-md hover:shadow-lg transition">
             <h2 className="font-bold">
               Vehicles Delivered
             </h2>
