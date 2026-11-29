@@ -1,11 +1,11 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import NavBar from '../../components/NavBar';
 import StatusBadge from '../../components/StatusBadge';
 
 export default function SalesPage() {
-
   const [quotations, setQuotations] =
     useState<any[]>([]);
 
@@ -16,7 +16,6 @@ export default function SalesPage() {
     useState<any[]>([]);
 
   useEffect(() => {
-
     const token =
       localStorage.getItem('token');
 
@@ -52,7 +51,6 @@ export default function SalesPage() {
     )
       .then((r) => r.json())
       .then(setInvoices);
-
   }, []);
 
   return (
@@ -60,7 +58,6 @@ export default function SalesPage() {
       <NavBar />
 
       <main className="p-10 min-h-screen bg-gray-100">
-
         <h1 className="text-4xl font-bold mb-6">
           Sales
         </h1>
@@ -70,34 +67,24 @@ export default function SalesPage() {
         </h2>
 
         <div className="space-y-4 mb-8">
-
           {quotations.map((q) => (
-
-            <div
+            <Link
+              href={`/quotations/${q.id}`}
               key={q.id}
-              className="bg-white p-4 rounded shadow"
+              className="block"
             >
+              <div className="bg-white p-4 rounded shadow hover:bg-blue-50">
+                <div className="flex justify-between">
+                  <strong>{q.quotation_no}</strong>
+                  <StatusBadge status={q.status} />
+                </div>
 
-              <div className="flex justify-between">
-
-                <strong>
-                  {q.quotation_no}
-                </strong>
-
-                <StatusBadge
-                  status={q.status}
-                />
-
+                <p>
+                  RM {q.selling_price}
+                </p>
               </div>
-
-              <p>
-                RM {q.selling_price}
-              </p>
-
-            </div>
-
+            </Link>
           ))}
-
         </div>
 
         <h2 className="text-2xl font-bold mb-4">
@@ -105,34 +92,24 @@ export default function SalesPage() {
         </h2>
 
         <div className="space-y-4 mb-8">
-
           {orders.map((o) => (
-
-            <div
+            <Link
+              href={`/sales-orders/${o.id}`}
               key={o.id}
-              className="bg-white p-4 rounded shadow"
+              className="block"
             >
+              <div className="bg-white p-4 rounded shadow hover:bg-green-50">
+                <div className="flex justify-between">
+                  <strong>{o.sales_order_no}</strong>
+                  <StatusBadge status={o.status} />
+                </div>
 
-              <div className="flex justify-between">
-
-                <strong>
-                  {o.sales_order_no}
-                </strong>
-
-                <StatusBadge
-                  status={o.status}
-                />
-
+                <p>
+                  RM {o.selling_price}
+                </p>
               </div>
-
-              <p>
-                RM {o.selling_price}
-              </p>
-
-            </div>
-
+            </Link>
           ))}
-
         </div>
 
         <h2 className="text-2xl font-bold mb-4">
@@ -140,38 +117,26 @@ export default function SalesPage() {
         </h2>
 
         <div className="space-y-4">
-
           {invoices.map((i) => (
-
-            <div
+            <Link
+              href={`/invoices/${i.id}`}
               key={i.id}
-              className="bg-white p-4 rounded shadow"
+              className="block"
             >
+              <div className="bg-white p-4 rounded shadow hover:bg-orange-50">
+                <div className="flex justify-between">
+                  <strong>{i.invoice_no}</strong>
+                  <StatusBadge status={i.status} />
+                </div>
 
-              <div className="flex justify-between">
-
-                <strong>
-                  {i.invoice_no}
-                </strong>
-
-                <StatusBadge
-                  status={i.status}
-                />
-
+                <p>
+                  RM {i.invoice_amount}
+                </p>
               </div>
-
-              <p>
-                RM {i.invoice_amount}
-              </p>
-
-            </div>
-
+            </Link>
           ))}
-
         </div>
-
       </main>
-
     </>
   );
 }
