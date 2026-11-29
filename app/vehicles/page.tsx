@@ -13,10 +13,21 @@ export default function VehiclesPage() {
   const [search, setSearch] =
     useState('');
 
+  const [error, setError] =
+    useState('');
+
   useEffect(() => {
 
     const token =
       localStorage.getItem('token');
+
+    if (!token) {
+
+      window.location.href =
+        '/login';
+
+      return;
+    }
 
     fetch(
       'https://dealer-erp-production.up.railway.app/vehicles',
@@ -27,8 +38,45 @@ export default function VehiclesPage() {
         },
       },
     )
-      .then((r) => r.json())
-      .then(setVehicles);
+      .then(async (r) => {
+
+        const data =
+          await r.json();
+
+        if (
+          r.status === 401
+        ) {
+
+          localStorage.removeItem(
+            'token',
+          );
+
+          window.location.href =
+            '/login';
+
+          return [];
+
+        }
+
+        return data;
+
+      })
+      .then((data) => {
+
+        setVehicles(
+          Array.isArray(data)
+            ? data
+            : [],
+        );
+
+      })
+      .catch(() => {
+
+        setError(
+          'Unable to load vehicles',
+        );
+
+      });
 
   }, []);
 
@@ -61,6 +109,16 @@ export default function VehiclesPage() {
           </Link>
 
         </div>
+
+        {error && (
+
+          <div className="mb-4 bg-red-100 text-red-700 p-4 rounded">
+
+            {error}
+
+          </div>
+
+        )}
 
         <input
           className="border p-2 w-full mb-6 rounded"
@@ -116,6 +174,7 @@ export default function VehiclesPage() {
         </div>
 
       </main>
+
     </>
   );
 }

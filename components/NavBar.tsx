@@ -15,6 +15,10 @@ export default function NavBar() {
           Vehicles
         </Link>
 
+        <Link href="/customers">
+          Customers
+        </Link>
+
         <Link href="/workshop">
           Workshop
         </Link>
