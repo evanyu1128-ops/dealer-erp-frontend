@@ -65,13 +65,13 @@ export default function WorkshopPage() {
               </p>
 
               <p>
-                Vehicle:
+                Vehicle ID:
                 {' '}
                 {job.vehicle_id}
               </p>
 
               <p>
-                Labour:
+                Labour Cost:
                 RM {job.labour_cost}
               </p>
 
