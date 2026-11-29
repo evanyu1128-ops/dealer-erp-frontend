@@ -41,9 +41,20 @@ function VehicleDetails() {
 
       <main className="p-10 min-h-screen bg-gray-100">
 
-        <h1 className="text-4xl font-bold mb-6">
-          {data.vehicle}
-        </h1>
+        <div className="flex justify-between items-center mb-6">
+
+          <h1 className="text-4xl font-bold">
+            {data.stock_no || data.vehicle}
+          </h1>
+
+          <a
+            href={`/vehicles/edit/${params.id}`}
+            className="bg-yellow-500 text-white px-4 py-2 rounded"
+          >
+            Edit Vehicle
+          </a>
+
+        </div>
 
         <div className="bg-white p-6 rounded shadow mb-8">
 
@@ -52,9 +63,51 @@ function VehicleDetails() {
           </h2>
 
           <p>
+            Stock No:
+            {' '}
+            {data.stock_no || '-'}
+          </p>
+
+          <p>
+            Plate:
+            {' '}
+            {data.registration_no || '-'}
+          </p>
+
+          <p>
+            Engine:
+            {' '}
+            {data.engine_no || '-'}
+          </p>
+
+          <p>
+            Chassis:
+            {' '}
+            {data.chassis_no || '-'}
+          </p>
+
+          <p>
+            Year:
+            {' '}
+            {data.year || '-'}
+          </p>
+
+          <p>
+            Status:
+            {' '}
+            {data.status || '-'}
+          </p>
+
+          <p>
             Source:
             {' '}
             {data.source || '-'}
+          </p>
+
+          <p>
+            Seller:
+            {' '}
+            {data.seller_name || '-'}
           </p>
 
         </div>

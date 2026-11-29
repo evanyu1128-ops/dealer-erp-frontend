@@ -3,29 +3,33 @@
 import { Suspense } from 'react';
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
+import Link from 'next/link';
 import NavBar from '../../../components/NavBar';
 
 function CustomerTimeline() {
+
   const params = useParams();
 
-  const [data, setData] =
+  const [data,setData] =
     useState<any>(null);
 
   useEffect(() => {
+
     const token =
       localStorage.getItem('token');
 
     fetch(
       `https://dealer-erp-production.up.railway.app/customers/${params.id}/timeline`,
       {
-        headers: {
+        headers:{
           Authorization:
             `Bearer ${token}`,
         },
       },
     )
-      .then((r) => r.json())
+      .then(r => r.json())
       .then(setData);
+
   }, [params]);
 
   if (!data)
@@ -44,95 +48,123 @@ function CustomerTimeline() {
 
       <main className="p-10 min-h-screen bg-gray-100">
 
-        <h1 className="text-4xl font-bold mb-2">
-          {customer.customer_code}
-        </h1>
+        <div className="flex justify-between items-center mb-6">
 
-        <h2 className="text-2xl mb-6">
-          {customer.name}
-        </h2>
+          <div>
+            <h1 className="text-4xl font-bold">
+              {customer.customer_code}
+            </h1>
 
-        <div className="bg-white p-6 rounded shadow mb-8">
+            <h2 className="text-2xl">
+              {customer.name}
+            </h2>
+          </div>
 
-          <p>
-            Mobile:
-            {' '}
-            {customer.mobile}
-          </p>
-
-          <p>
-            Email:
-            {' '}
-            {customer.email}
-          </p>
-
-          <p>
-            Address:
-            {' '}
-            {customer.address}
-          </p>
+          <a
+            href={`/customers/edit/${params.id}`}
+            className="bg-yellow-500 text-white px-4 py-2 rounded"
+          >
+            Edit Customer
+          </a>
 
         </div>
 
-        <div className="space-y-8">
+        <div className="bg-white p-6 rounded shadow mb-8">
+
+          <p>Mobile: {customer.mobile}</p>
+          <p>Email: {customer.email}</p>
+          <p>Address: {customer.address}</p>
+
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 
           <div className="bg-white p-6 rounded shadow">
-            <h3 className="text-xl font-bold mb-3">
+            <h3 className="font-bold mb-3">
               Quotations
             </h3>
 
-            {data.quotations.map((q:any) => (
-              <div key={q.id}>
-                {q.quotation_no}
-              </div>
+            {data.quotations?.map((q:any)=>(
+              <Link
+                key={q.id}
+                href={`/quotations/${q.id}`}
+                className="block border-b py-2 hover:bg-blue-50"
+              >
+                <div>{q.quotation_no}</div>
+                <div>RM {q.selling_price}</div>
+                <div>{q.status}</div>
+              </Link>
             ))}
           </div>
 
           <div className="bg-white p-6 rounded shadow">
-            <h3 className="text-xl font-bold mb-3">
+            <h3 className="font-bold mb-3">
               Bookings
             </h3>
 
-            {data.bookings.map((b:any) => (
-              <div key={b.id}>
-                {b.booking_no}
-              </div>
+            {data.bookings?.map((b:any)=>(
+              <Link
+                key={b.id}
+                href={`/bookings/${b.id}`}
+                className="block border-b py-2 hover:bg-blue-50"
+              >
+                <div>{b.booking_no}</div>
+                <div>RM {b.booking_amount}</div>
+                <div>{b.status}</div>
+              </Link>
             ))}
           </div>
 
           <div className="bg-white p-6 rounded shadow">
-            <h3 className="text-xl font-bold mb-3">
+            <h3 className="font-bold mb-3">
               Sales Orders
             </h3>
 
-            {data.salesOrders.map((s:any) => (
-              <div key={s.id}>
-                {s.sales_order_no}
-              </div>
+            {data.salesOrders?.map((s:any)=>(
+              <Link
+                key={s.id}
+                href={`/sales-orders/${s.id}`}
+                className="block border-b py-2 hover:bg-blue-50"
+              >
+                <div>{s.sales_order_no}</div>
+                <div>RM {s.selling_price}</div>
+                <div>{s.status}</div>
+              </Link>
             ))}
           </div>
 
           <div className="bg-white p-6 rounded shadow">
-            <h3 className="text-xl font-bold mb-3">
+            <h3 className="font-bold mb-3">
               Invoices
             </h3>
 
-            {data.invoices.map((i:any) => (
-              <div key={i.id}>
-                {i.invoice_no}
-              </div>
+            {data.invoices?.map((i:any)=>(
+              <Link
+                key={i.id}
+                href={`/invoices/${i.id}`}
+                className="block border-b py-2 hover:bg-blue-50"
+              >
+                <div>{i.invoice_no}</div>
+                <div>RM {i.invoice_amount}</div>
+                <div>{i.status}</div>
+              </Link>
             ))}
           </div>
 
           <div className="bg-white p-6 rounded shadow">
-            <h3 className="text-xl font-bold mb-3">
+            <h3 className="font-bold mb-3">
               Deliveries
             </h3>
 
-            {data.deliveries.map((d:any) => (
-              <div key={d.id}>
-                {d.delivery_no}
-              </div>
+            {data.deliveries?.map((d:any)=>(
+              <Link
+                key={d.id}
+                href={`/deliveries/${d.id}`}
+                className="block border-b py-2 hover:bg-blue-50"
+              >
+                <div>{d.delivery_no}</div>
+                <div>DELIVERED</div>
+              </Link>
             ))}
           </div>
 
@@ -145,13 +177,7 @@ function CustomerTimeline() {
 
 export default function CustomerPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="p-10">
-          Loading...
-        </div>
-      }
-    >
+    <Suspense fallback={<div className="p-10">Loading...</div>}>
       <CustomerTimeline />
     </Suspense>
   );
