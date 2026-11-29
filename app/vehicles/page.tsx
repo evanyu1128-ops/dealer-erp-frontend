@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import NavBar from '../../components/NavBar';
 import StatusBadge from '../../components/StatusBadge';
+import { apiFetch } from '../../lib/api';
 
 export default function VehiclesPage() {
 
@@ -18,58 +19,17 @@ export default function VehiclesPage() {
 
   useEffect(() => {
 
-    const token =
-      localStorage.getItem('token');
-
-    if (!token) {
-
-      window.location.href =
-        '/login';
-
-      return;
-    }
-
-    fetch(
+    apiFetch(
       'https://dealer-erp-production.up.railway.app/vehicles',
-      {
-        headers: {
-          Authorization:
-            `Bearer ${token}`,
-        },
-      },
     )
-      .then(async (r) => {
-
-        const data =
-          await r.json();
-
-        if (
-          r.status === 401
-        ) {
-
-          localStorage.removeItem(
-            'token',
-          );
-
-          window.location.href =
-            '/login';
-
-          return [];
-
-        }
-
-        return data;
-
-      })
-      .then((data) => {
-
+      .then((r) => r.json())
+      .then((data) =>
         setVehicles(
           Array.isArray(data)
             ? data
             : [],
-        );
-
-      })
+        ),
+      )
       .catch(() => {
 
         setError(
@@ -174,7 +134,6 @@ export default function VehiclesPage() {
         </div>
 
       </main>
-
     </>
   );
 }
