@@ -6,7 +6,7 @@ import StatusBadge from '../../components/StatusBadge';
 
 export default function WorkshopPage() {
 
-  const [jobs, setJobs] =
+  const [jobs,setJobs] =
     useState<any[]>([]);
 
   useEffect(() => {
@@ -17,13 +17,13 @@ export default function WorkshopPage() {
     fetch(
       'https://dealer-erp-production.up.railway.app/job-cards',
       {
-        headers: {
+        headers:{
           Authorization:
             `Bearer ${token}`,
         },
       },
     )
-      .then((r) => r.json())
+      .then((r)=>r.json())
       .then(setJobs);
 
   }, []);
@@ -40,8 +40,7 @@ export default function WorkshopPage() {
 
         <div className="space-y-4">
 
-          {jobs.map((job) => (
-
+          {jobs.map((job)=>(
             <div
               key={job.id}
               className="bg-white rounded shadow p-6"
@@ -60,16 +59,23 @@ export default function WorkshopPage() {
               </div>
 
               <p>
+                Description:
+                {' '}
                 {job.description}
               </p>
 
               <p>
-                Labour Cost:
+                Vehicle:
+                {' '}
+                {job.vehicle_id}
+              </p>
+
+              <p>
+                Labour:
                 RM {job.labour_cost}
               </p>
 
             </div>
-
           ))}
 
         </div>

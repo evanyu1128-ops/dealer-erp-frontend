@@ -3,28 +3,33 @@
 import { Suspense } from 'react';
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
+import Link from 'next/link';
 import NavBar from '../../../components/NavBar';
 
 function InvoiceDetails() {
+
   const params = useParams();
 
-  const [invoice, setInvoice] =
+  const [invoice,setInvoice] =
     useState<any>(null);
 
   useEffect(() => {
+
     const token =
       localStorage.getItem('token');
 
     fetch(
       `https://dealer-erp-production.up.railway.app/invoices/${params.id}`,
       {
-        headers: {
-          Authorization: `Bearer ${token}`,
+        headers:{
+          Authorization:
+            `Bearer ${token}`,
         },
       },
     )
-      .then((r) => r.json())
+      .then(r => r.json())
       .then(setInvoice);
+
   }, [params]);
 
   if (!invoice)
@@ -39,33 +44,22 @@ function InvoiceDetails() {
       <NavBar />
 
       <main className="p-10 min-h-screen bg-gray-100">
+
         <h1 className="text-4xl font-bold mb-6">
           {invoice.invoice_no}
         </h1>
 
         <div className="bg-white p-6 rounded shadow">
-          <p>Status: {invoice.status}</p>
 
           <p>
-            Sales Order ID:
+            Status:
             {' '}
-            {invoice.sales_order_id}
-          </p>
-
-          <p>
-            Customer ID:
-            {' '}
-            {invoice.customer_id}
-          </p>
-
-          <p>
-            Vehicle ID:
-            {' '}
-            {invoice.vehicle_id}
+            {invoice.status}
           </p>
 
           <p>
             Invoice Amount:
+            {' '}
             RM {invoice.invoice_amount}
           </p>
 
@@ -74,7 +68,48 @@ function InvoiceDetails() {
             {' '}
             {String(invoice.invoice_date)}
           </p>
+
+          <hr className="my-4" />
+
+          <div className="space-y-2">
+
+            <div>
+              Sales Order:
+              {' '}
+              <Link
+                href="/sales"
+                className="text-blue-600 underline"
+              >
+                {invoice.sales_order_id}
+              </Link>
+            </div>
+
+            <div>
+              Customer:
+              {' '}
+              <Link
+                href="/customers"
+                className="text-blue-600 underline"
+              >
+                {invoice.customer_id}
+              </Link>
+            </div>
+
+            <div>
+              Vehicle:
+              {' '}
+              <Link
+                href="/vehicles"
+                className="text-blue-600 underline"
+              >
+                {invoice.vehicle_id}
+              </Link>
+            </div>
+
+          </div>
+
         </div>
+
       </main>
     </>
   );
