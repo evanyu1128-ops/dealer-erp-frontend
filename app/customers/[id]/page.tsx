@@ -1,10 +1,11 @@
 'use client';
 
+import { Suspense } from 'react';
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import NavBar from '../../../components/NavBar';
 
-export default function CustomerPage() {
+function CustomerDetails() {
 
   const params = useParams();
 
@@ -54,9 +55,7 @@ export default function CustomerPage() {
       <main className="p-10">
 
         <h1 className="text-4xl font-bold mb-6">
-
           {customer.customer_code}
-
         </h1>
 
         <div className="bg-white p-6 rounded-lg border border-gray-200 shadow-md">
@@ -80,7 +79,20 @@ export default function CustomerPage() {
         </div>
 
       </main>
-
     </>
+  );
+}
+
+export default function CustomerPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="p-10">
+          Loading...
+        </div>
+      }
+    >
+      <CustomerDetails />
+    </Suspense>
   );
 }
