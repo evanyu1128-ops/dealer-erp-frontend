@@ -3,19 +3,15 @@
 import { Suspense } from 'react';
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
+import NavBar from '../../../components/NavBar';
 
 function VehicleDetails() {
-
   const params = useParams();
 
   const [data, setData] =
     useState<any>(null);
 
   useEffect(() => {
-
-    if (!params?.id)
-      return;
-
     const token =
       localStorage.getItem('token');
 
@@ -30,7 +26,6 @@ function VehicleDetails() {
     )
       .then((r) => r.json())
       .then(setData);
-
   }, [params]);
 
   if (!data)
@@ -41,55 +36,97 @@ function VehicleDetails() {
     );
 
   return (
-    <main className="p-10 min-h-screen bg-gray-100">
+    <>
+      <NavBar />
 
-      <h1 className="text-4xl font-bold mb-6">
-        Vehicle Details
-      </h1>
+      <main className="p-10 min-h-screen bg-gray-100">
 
-      <div className="bg-white p-6 rounded shadow">
+        <h1 className="text-4xl font-bold mb-6">
+          {data.vehicle}
+        </h1>
 
-        <p>
-          Vehicle: {data.vehicle}
-        </p>
+        <div className="bg-white p-6 rounded shadow mb-8">
 
-        <p>
-          Source: {data.source}
-        </p>
+          <h2 className="text-xl font-bold mb-4">
+            Vehicle Information
+          </h2>
 
-        <p>
-          Purchase Price:
-          RM {data.purchase_price}
-        </p>
+          <p>
+            Source:
+            {' '}
+            {data.source || '-'}
+          </p>
 
-        <p>
-          Labour Cost:
-          RM {data.labour_cost}
-        </p>
+        </div>
 
-        <p>
-          Parts Cost:
-          RM {data.parts_cost}
-        </p>
+        <div className="bg-white p-6 rounded shadow mb-8">
 
-        <p>
-          Total Cost:
-          RM {data.total_cost}
-        </p>
+          <h2 className="text-xl font-bold mb-4">
+            Vehicle Journey
+          </h2>
 
-        <p>
-          Sale Price:
-          RM {data.sale_price}
-        </p>
+          <div className="space-y-3">
 
-        <p className="text-green-600 font-bold">
-          Gross Profit:
-          RM {data.gross_profit}
-        </p>
+            {data.status_history?.map(
+              (
+                status:any,
+                index:number,
+              ) => (
+                <div
+                  key={index}
+                  className="border-l-4 border-blue-500 pl-4 py-1"
+                >
+                  Step {index + 1}
+                  {' - '}
+                  {status}
+                </div>
+              ),
+            )}
 
-      </div>
+          </div>
 
-    </main>
+        </div>
+
+        <div className="bg-white p-6 rounded shadow">
+
+          <h2 className="text-xl font-bold mb-4">
+            Financial Summary
+          </h2>
+
+          <p>
+            Purchase Price:
+            RM {data.purchase_price}
+          </p>
+
+          <p>
+            Labour Cost:
+            RM {data.labour_cost}
+          </p>
+
+          <p>
+            Parts Cost:
+            RM {data.parts_cost}
+          </p>
+
+          <p>
+            Total Cost:
+            RM {data.total_cost}
+          </p>
+
+          <p>
+            Sale Price:
+            RM {data.sale_price}
+          </p>
+
+          <p className="text-green-600 font-bold">
+            Gross Profit:
+            RM {data.gross_profit}
+          </p>
+
+        </div>
+
+      </main>
+    </>
   );
 }
 

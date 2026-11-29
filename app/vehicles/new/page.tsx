@@ -5,10 +5,25 @@ import NavBar from '../../../components/NavBar';
 
 export default function NewVehicle() {
 
-  const [stockNo, setStockNo] =
+  const [stockNo,setStockNo] =
     useState('');
 
-  const [chassisNo, setChassisNo] =
+  const [registrationNo,setRegistrationNo] =
+    useState('');
+
+  const [chassisNo,setChassisNo] =
+    useState('');
+
+  const [engineNo,setEngineNo] =
+    useState('');
+
+  const [year,setYear] =
+    useState('');
+
+  const [purchasePrice,setPurchasePrice] =
+    useState('');
+
+  const [sellingPrice,setSellingPrice] =
     useState('');
 
   async function save() {
@@ -20,17 +35,15 @@ export default function NewVehicle() {
       await fetch(
         'https://dealer-erp-production.up.railway.app/vehicles',
         {
-          method: 'POST',
+          method:'POST',
 
-          headers: {
-            'Content-Type':
-              'application/json',
-
-            Authorization:
-              `Bearer ${token}`,
+          headers:{
+            'Content-Type':'application/json',
+            Authorization:`Bearer ${token}`,
           },
 
-          body: JSON.stringify({
+          body:JSON.stringify({
+
             company_id:
               '1102fe67-6ee7-4a4a-97fb-f36b6dce11c3',
 
@@ -46,8 +59,23 @@ export default function NewVehicle() {
             vehicle_variant_id:
               'fd8c058e-c62f-410d-a037-f5a92d158296',
 
+            registration_no:
+              registrationNo,
+
             chassis_no:
               chassisNo,
+
+            engine_no:
+              engineNo,
+
+            year:
+              Number(year),
+
+            purchase_price:
+              Number(purchasePrice),
+
+            selling_price:
+              Number(sellingPrice),
 
             status:
               'AVAILABLE',
@@ -66,15 +94,9 @@ export default function NewVehicle() {
 
     } else {
 
-      const error =
-        await response.text();
-
-      console.log(error);
-
       alert(
         'Save Failed',
       );
-
     }
   }
 
@@ -94,10 +116,17 @@ export default function NewVehicle() {
             className="border p-2 w-full"
             placeholder="Stock No"
             value={stockNo}
-            onChange={(e) =>
-              setStockNo(
-                e.target.value,
-              )
+            onChange={(e)=>
+              setStockNo(e.target.value)
+            }
+          />
+
+          <input
+            className="border p-2 w-full"
+            placeholder="Registration No"
+            value={registrationNo}
+            onChange={(e)=>
+              setRegistrationNo(e.target.value)
             }
           />
 
@@ -105,10 +134,44 @@ export default function NewVehicle() {
             className="border p-2 w-full"
             placeholder="Chassis No"
             value={chassisNo}
-            onChange={(e) =>
-              setChassisNo(
-                e.target.value,
-              )
+            onChange={(e)=>
+              setChassisNo(e.target.value)
+            }
+          />
+
+          <input
+            className="border p-2 w-full"
+            placeholder="Engine No"
+            value={engineNo}
+            onChange={(e)=>
+              setEngineNo(e.target.value)
+            }
+          />
+
+          <input
+            className="border p-2 w-full"
+            placeholder="Year"
+            value={year}
+            onChange={(e)=>
+              setYear(e.target.value)
+            }
+          />
+
+          <input
+            className="border p-2 w-full"
+            placeholder="Purchase Price"
+            value={purchasePrice}
+            onChange={(e)=>
+              setPurchasePrice(e.target.value)
+            }
+          />
+
+          <input
+            className="border p-2 w-full"
+            placeholder="Selling Price"
+            value={sellingPrice}
+            onChange={(e)=>
+              setSellingPrice(e.target.value)
             }
           />
 

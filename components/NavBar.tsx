@@ -4,7 +4,6 @@ import LogoutButton from './LogoutButton';
 export default function NavBar() {
   return (
     <nav className="bg-slate-800 text-white p-4">
-
       <div className="flex gap-6 items-center">
 
         <Link href="/dashboard">
@@ -17,6 +16,14 @@ export default function NavBar() {
 
         <Link href="/customers">
           Customers
+        </Link>
+
+        <Link href="/bookings">
+          Bookings
+        </Link>
+
+        <Link href="/deliveries">
+          Deliveries
         </Link>
 
         <Link href="/workshop">
@@ -32,9 +39,7 @@ export default function NavBar() {
         </Link>
 
         <LogoutButton />
-
       </div>
-
     </nav>
   );
 }

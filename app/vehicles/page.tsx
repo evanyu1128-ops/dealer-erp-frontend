@@ -8,13 +8,10 @@ import { apiFetch } from '../../lib/api';
 
 export default function VehiclesPage() {
 
-  const [vehicles, setVehicles] =
+  const [vehicles,setVehicles] =
     useState<any[]>([]);
 
-  const [search, setSearch] =
-    useState('');
-
-  const [error, setError] =
+  const [search,setSearch] =
     useState('');
 
   useEffect(() => {
@@ -29,21 +26,18 @@ export default function VehiclesPage() {
             ? data
             : [],
         ),
-      )
-      .catch(() => {
-
-        setError(
-          'Unable to load vehicles',
-        );
-
-      });
+      );
 
   }, []);
 
   const filtered =
     vehicles.filter((v) =>
-      v.stock_no
-        ?.toLowerCase()
+      (
+        v.stock_no +
+        ' ' +
+        (v.registration_no || '')
+      )
+        .toLowerCase()
         .includes(
           search.toLowerCase(),
         ),
@@ -70,65 +64,79 @@ export default function VehiclesPage() {
 
         </div>
 
-        {error && (
-
-          <div className="mb-4 bg-red-100 text-red-700 p-4 rounded">
-
-            {error}
-
-          </div>
-
-        )}
-
         <input
           className="border p-2 w-full mb-6 rounded"
-          placeholder="Search Stock No..."
+          placeholder="Search Stock No or Plate..."
           value={search}
-          onChange={(e) =>
-            setSearch(
-              e.target.value,
-            )
+          onChange={(e)=>
+            setSearch(e.target.value)
           }
         />
 
         <div className="space-y-4">
 
-          {filtered.map((v) => (
-
-            <div
+          {filtered.map((v)=>(
+            <Link
+              href={`/vehicles/${v.id}`}
               key={v.id}
-              className="bg-white rounded shadow p-6"
+              className="block"
             >
 
-              <div className="flex justify-between">
+              <div className="bg-white rounded shadow p-6 hover:bg-blue-50">
 
-                <div className="text-xl font-bold text-blue-600">
-                  {v.stock_no}
+                <div className="flex justify-between">
+
+                  <div>
+
+                    <div className="text-xl font-bold text-blue-600">
+                      {v.stock_no}
+                    </div>
+
+                    <p>
+                      Plate:
+                      {' '}
+                      {v.registration_no || '-'}
+                    </p>
+
+                    <p>
+                      Chassis:
+                      {' '}
+                      {v.chassis_no}
+                    </p>
+
+                    <p>
+                      Engine:
+                      {' '}
+                      {v.engine_no || '-'}
+                    </p>
+
+                    <p>
+                      Year:
+                      {' '}
+                      {v.year || '-'}
+                    </p>
+
+                    <p>
+                      Purchase:
+                      RM {v.purchase_price ?? '-'}
+                    </p>
+
+                    <p>
+                      Selling:
+                      RM {v.selling_price ?? '-'}
+                    </p>
+
+                  </div>
+
+                  <StatusBadge
+                    status={v.status}
+                  />
+
                 </div>
-
-                <StatusBadge
-                  status={v.status}
-                />
 
               </div>
 
-              <p>
-                Chassis:
-                {v.chassis_no}
-              </p>
-
-              <p>
-                Purchase Price:
-                RM {v.purchase_price ?? '-'}
-              </p>
-
-              <p>
-                Selling Price:
-                RM {v.selling_price ?? '-'}
-              </p>
-
-            </div>
-
+            </Link>
           ))}
 
         </div>
