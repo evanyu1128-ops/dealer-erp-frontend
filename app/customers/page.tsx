@@ -3,25 +3,20 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import NavBar from '../../components/NavBar';
+import { apiFetch } from '../../lib/api';
 
 export default function CustomersPage() {
 
   const [customers, setCustomers] =
     useState<any[]>([]);
 
+  const [error, setError] =
+    useState('');
+
   useEffect(() => {
 
-    const token =
-      localStorage.getItem('token');
-
-    fetch(
+    apiFetch(
       'https://dealer-erp-production.up.railway.app/customers',
-      {
-        headers: {
-          Authorization:
-            `Bearer ${token}`,
-        },
-      },
     )
       .then((r) => r.json())
       .then((data) =>
@@ -30,7 +25,14 @@ export default function CustomersPage() {
             ? data
             : [],
         ),
-      );
+      )
+      .catch(() => {
+
+        setError(
+          'Unable to load customers',
+        );
+
+      });
 
   }, []);
 
@@ -55,6 +57,16 @@ export default function CustomersPage() {
 
         </div>
 
+        {error && (
+
+          <div className="mb-4 bg-red-100 text-red-700 p-4 rounded">
+
+            {error}
+
+          </div>
+
+        )}
+
         <div className="space-y-4">
 
           {customers.map((c) => (
@@ -71,9 +83,7 @@ export default function CustomersPage() {
                   {c.customer_code}
                 </h2>
 
-                <p>
-                  {c.name}
-                </p>
+                <p>{c.name}</p>
 
                 <p>
                   {c.mobile ?? '-'}
