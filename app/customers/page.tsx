@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import NavBar from '../../components/NavBar';
 
 export default function CustomersPage() {
@@ -23,7 +24,13 @@ export default function CustomersPage() {
       },
     )
       .then((r) => r.json())
-      .then(setCustomers);
+      .then((data) =>
+        setCustomers(
+          Array.isArray(data)
+            ? data
+            : [],
+        ),
+      );
 
   }, []);
 
@@ -33,42 +40,59 @@ export default function CustomersPage() {
 
       <main className="p-10 min-h-screen bg-slate-50">
 
-        <h1 className="text-4xl font-bold mb-6">
-          Customers
-        </h1>
+        <div className="flex justify-between items-center mb-6">
+
+          <h1 className="text-4xl font-bold">
+            Customers
+          </h1>
+
+          <Link
+            href="/customers/new"
+            className="bg-green-600 text-white px-4 py-2 rounded"
+          >
+            + New Customer
+          </Link>
+
+        </div>
 
         <div className="space-y-4">
 
           {customers.map((c) => (
 
-            <div
+            <Link
+              href={`/customers/${c.id}`}
               key={c.id}
-              className="bg-white p-6 rounded-lg border border-gray-200 shadow-md"
+              className="block"
             >
 
-              <h2 className="text-xl font-bold">
-                {c.customer_code}
-              </h2>
+              <div className="bg-white p-6 rounded-lg border border-gray-200 shadow-md hover:shadow-lg">
 
-              <p>
-                {c.name}
-              </p>
+                <h2 className="text-xl font-bold">
+                  {c.customer_code}
+                </h2>
 
-              <p>
-                {c.mobile ?? '-'}
-              </p>
+                <p>
+                  {c.name}
+                </p>
 
-              <p>
-                {c.email ?? '-'}
-              </p>
+                <p>
+                  {c.mobile ?? '-'}
+                </p>
 
-            </div>
+                <p>
+                  {c.email ?? '-'}
+                </p>
+
+              </div>
+
+            </Link>
 
           ))}
 
         </div>
 
       </main>
+
     </>
   );
 }
