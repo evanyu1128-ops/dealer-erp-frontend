@@ -3,7 +3,6 @@
 import { Suspense } from 'react';
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
-import Link from 'next/link';
 import NavBar from '../../../components/NavBar';
 
 function CustomerTimeline() {
@@ -22,7 +21,8 @@ function CustomerTimeline() {
       `https://dealer-erp-production.up.railway.app/customers/${params.id}/timeline`,
       {
         headers:{
-          Authorization:`Bearer ${token}`,
+          Authorization:
+            `Bearer ${token}`,
         },
       },
     )
@@ -32,10 +32,47 @@ function CustomerTimeline() {
   }, [params]);
 
   if (!data)
-    return <div className="p-10">Loading...</div>;
+    return (
+      <div className="p-10">
+        Loading...
+      </div>
+    );
 
   const customer =
     data.customer;
+
+  const revenue =
+    Number(data.revenue || 0);
+
+  const paid =
+    Number(data.paid || 0);
+
+  const outstanding =
+    Number(data.outstanding || 0);
+
+  const collectionRate =
+    revenue > 0
+      ? ((paid / revenue) * 100).toFixed(2)
+      : '0';
+
+  let collectionStatus =
+    'UNPAID';
+
+  if (
+    paid > 0 &&
+    outstanding > 0
+  ) {
+    collectionStatus =
+      'PARTIALLY PAID';
+  }
+
+  if (
+    outstanding <= 0 &&
+    revenue > 0
+  ) {
+    collectionStatus =
+      'PAID';
+  }
 
   return (
     <>
@@ -43,77 +80,55 @@ function CustomerTimeline() {
 
       <main className="p-10 min-h-screen bg-gray-100">
 
-        <div className="flex justify-between items-center mb-6">
+        <h1 className="text-4xl font-bold">
+          {customer.customer_code}
+        </h1>
 
-          <div>
+        <h2 className="text-2xl mb-6">
+          {customer.name}
+        </h2>
 
-            <h1 className="text-4xl font-bold">
-              {customer.customer_code}
-            </h1>
-
-            <h2 className="text-2xl">
-              {customer.name}
-            </h2>
-
-          </div>
-
-          <a
-            href={`/customers/edit/${params.id}`}
-            className="bg-yellow-500 text-white px-4 py-2 rounded"
-          >
-            Edit Customer
-          </a>
-
-        </div>
-
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+        <div className="grid grid-cols-2 md:grid-cols-6 gap-4">
 
           <div className="bg-white p-6 rounded shadow">
             <div>Revenue</div>
-            <div className="text-xl font-bold">
-              RM {data.revenue || 0}
+            <div className="font-bold">
+              RM {revenue}
             </div>
           </div>
 
           <div className="bg-white p-6 rounded shadow">
             <div>Paid</div>
-            <div className="text-xl font-bold text-green-600">
-              RM {data.paid || 0}
+            <div className="font-bold text-green-600">
+              RM {paid}
             </div>
           </div>
 
           <div className="bg-white p-6 rounded shadow">
             <div>Outstanding</div>
-            <div className="text-xl font-bold text-red-600">
-              RM {data.outstanding || 0}
+            <div className="font-bold text-red-600">
+              RM {outstanding}
             </div>
           </div>
 
           <div className="bg-white p-6 rounded shadow">
-            <div>Profit</div>
-            <div className="text-xl font-bold text-blue-600">
-              RM {data.profit || 0}
+            <div>Collection %</div>
+            <div className="font-bold">
+              {collectionRate}%
             </div>
           </div>
 
           <div className="bg-white p-6 rounded shadow">
-            <div>Margin %</div>
-            <div className="text-xl font-bold">
-              {data.margin || 0}%
+            <div>Status</div>
+            <div className="font-bold">
+              {collectionStatus}
             </div>
           </div>
 
           <div className="bg-white p-6 rounded shadow">
             <div>Invoices</div>
-            <div className="text-xl font-bold">
+            <div className="font-bold">
               {data.invoices?.length || 0}
-            </div>
-          </div>
-
-          <div className="bg-white p-6 rounded shadow">
-            <div>Deliveries</div>
-            <div className="text-xl font-bold">
-              {data.deliveries?.length || 0}
             </div>
           </div>
 
