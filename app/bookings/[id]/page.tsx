@@ -6,25 +6,29 @@ import { useParams } from 'next/navigation';
 import NavBar from '../../../components/NavBar';
 
 function BookingDetails() {
+
   const params = useParams();
 
-  const [booking, setBooking] =
+  const [booking,setBooking] =
     useState<any>(null);
 
   useEffect(() => {
+
     const token =
       localStorage.getItem('token');
 
     fetch(
       `https://dealer-erp-production.up.railway.app/bookings/${params.id}`,
       {
-        headers: {
-          Authorization: `Bearer ${token}`,
+        headers:{
+          Authorization:
+            `Bearer ${token}`,
         },
       },
     )
-      .then((r) => r.json())
+      .then(r => r.json())
       .then(setBooking);
+
   }, [params]);
 
   if (!booking)
@@ -39,29 +43,16 @@ function BookingDetails() {
       <NavBar />
 
       <main className="p-10 min-h-screen bg-gray-100">
+
         <h1 className="text-4xl font-bold mb-6">
           {booking.booking_no}
         </h1>
 
         <div className="bg-white p-6 rounded shadow">
-          <p>Status: {booking.status}</p>
 
           <p>
-            Quotation ID:
-            {' '}
-            {booking.quotation_id}
-          </p>
-
-          <p>
-            Customer ID:
-            {' '}
-            {booking.customer_id}
-          </p>
-
-          <p>
-            Vehicle ID:
-            {' '}
-            {booking.vehicle_id}
+            Status:
+            {booking.status}
           </p>
 
           <p>
@@ -74,7 +65,33 @@ function BookingDetails() {
             {' '}
             {String(booking.booking_date)}
           </p>
+
+          <hr className="my-4" />
+
+          <p>
+            Quotation:
+            {' '}
+            {booking.quotation_no}
+          </p>
+
+          <p>
+            Customer:
+            {' '}
+            {booking.customer_code}
+            {' - '}
+            {booking.customer_name}
+          </p>
+
+          <p>
+            Vehicle:
+            {' '}
+            {booking.stock_no}
+            {' - '}
+            {booking.registration_no}
+          </p>
+
         </div>
+
       </main>
     </>
   );

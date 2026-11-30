@@ -3,7 +3,6 @@
 import { Suspense } from 'react';
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
-import Link from 'next/link';
 import NavBar from '../../../components/NavBar';
 
 function InvoiceDetails() {
@@ -71,42 +70,39 @@ function InvoiceDetails() {
 
           <hr className="my-4" />
 
-          <div className="space-y-2">
+          <p>
+            Customer:
+            {' '}
+            {invoice.customer_code}
+            {' - '}
+            {invoice.customer_name}
+          </p>
 
-            <div>
-              Sales Order:
-              {' '}
-              <Link
-                href="/sales"
-                className="text-blue-600 underline"
-              >
-                {invoice.sales_order_id}
-              </Link>
-            </div>
+          <p>
+            Vehicle:
+            {' '}
+            {invoice.stock_no}
+            {' - '}
+            {invoice.registration_no}
+          </p>
 
-            <div>
-              Customer:
-              {' '}
-              <Link
-                href="/customers"
-                className="text-blue-600 underline"
-              >
-                {invoice.customer_id}
-              </Link>
-            </div>
+          <p>
+            Sales Order:
+            {' '}
+            {invoice.sales_order_no}
+          </p>
 
-            <div>
-              Vehicle:
-              {' '}
-              <Link
-                href="/vehicles"
-                className="text-blue-600 underline"
-              >
-                {invoice.vehicle_id}
-              </Link>
-            </div>
+          <p>
+            Booking:
+            {' '}
+            {invoice.booking_no}
+          </p>
 
-          </div>
+          <p>
+            Quotation:
+            {' '}
+            {invoice.quotation_no}
+          </p>
 
         </div>
 
