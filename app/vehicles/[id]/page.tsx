@@ -107,19 +107,17 @@ function VehicleDetails() {
           </p>
 
           <p className="text-green-600 font-bold">
-            Gross Profit:
+            Profit:
             RM {data.gross_profit}
           </p>
 
           <p className="font-bold">
             Margin:
-            {' '}
             {data.margin_percent || 0}%
           </p>
 
-          <p>
+          <p className="font-bold">
             Deal Rating:
-            {' '}
             {data.deal_rating || '-'}
           </p>
 
