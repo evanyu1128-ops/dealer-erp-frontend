@@ -4,6 +4,7 @@ import { Suspense } from 'react';
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import NavBar from '../../../components/NavBar';
+import { apiFetch } from '../../../lib/api';
 
 function QuotationDetails() {
 
@@ -14,17 +15,8 @@ function QuotationDetails() {
 
   useEffect(() => {
 
-    const token =
-      localStorage.getItem('token');
-
-    fetch(
+    apiFetch(
       `https://dealer-erp-production.up.railway.app/quotations/${params.id}`,
-      {
-        headers:{
-          Authorization:
-            `Bearer ${token}`,
-        },
-      },
     )
       .then(r => r.json())
       .then(setQuotation);
@@ -72,20 +64,6 @@ function QuotationDetails() {
             Selling Price:
             RM {quotation.selling_price}
           </p>
-
-        </div>
-
-        <div className="bg-white p-6 rounded shadow">
-
-          <h2 className="text-xl font-bold mb-4">
-            Deal Progress
-          </h2>
-
-          <div>✅ Quotation</div>
-          <div>✅ Booking</div>
-          <div>✅ Sales Order</div>
-          <div>✅ Invoice</div>
-          <div>⬜ Delivery</div>
 
         </div>
 
