@@ -57,15 +57,26 @@ function InvoiceDetails() {
           </p>
 
           <p>
-            Invoice Amount:
+            Payment Status:
             {' '}
+            {invoice.payment_status}
+          </p>
+
+          <hr className="my-4" />
+
+          <p>
+            Invoice Amount:
             RM {invoice.invoice_amount}
           </p>
 
           <p>
-            Invoice Date:
-            {' '}
-            {String(invoice.invoice_date)}
+            Paid:
+            RM {invoice.paid}
+          </p>
+
+          <p className="text-red-600 font-bold">
+            Outstanding:
+            RM {invoice.outstanding}
           </p>
 
           <hr className="my-4" />
