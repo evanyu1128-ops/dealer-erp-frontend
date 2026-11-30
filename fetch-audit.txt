@@ -1,0 +1,31 @@
+app/customers/edit/[id]/page.tsx:    fetch(
+app/customers/edit/[id]/page.tsx:    await fetch(
+app/customers/new/page.tsx:      await fetch(
+app/customers/[id]/page.tsx:    fetch(
+app/workshop/page.tsx:    fetch(
+app/sales/page.tsx:    fetch(
+app/sales/page.tsx:    fetch(
+app/sales/page.tsx:    fetch(
+app/bookings/new/page.tsx:    fetch(
+app/bookings/new/page.tsx:      await fetch(
+app/bookings/[id]/page.tsx:    fetch(
+app/invoices/new/page.tsx:    fetch(
+app/invoices/new/page.tsx:      await fetch(
+app/invoices/[id]/page.tsx:    fetch(
+app/deals/[customerId]/page.tsx:    fetch(
+app/vehicles/edit/[id]/page.tsx:    fetch(
+app/vehicles/edit/[id]/page.tsx:    await fetch(
+app/vehicles/new/page.tsx:      await fetch(
+app/vehicles/[id]/page.tsx:    fetch(
+app/quotations/new/page.tsx:    fetch(
+app/quotations/new/page.tsx:    fetch(
+app/quotations/new/page.tsx:      await fetch(
+app/quotations/[id]/page.tsx:    fetch(
+app/sales-orders/new/page.tsx:    fetch(
+app/sales-orders/new/page.tsx:      await fetch(
+app/sales-orders/[id]/page.tsx:    fetch(
+app/login/page.tsx:    const response = await fetch(
+app/deliveries/new/page.tsx:    fetch(
+app/deliveries/new/page.tsx:      await fetch(
+app/deliveries/[id]/page.tsx:    fetch(
+app/deliveries/page.tsx:    fetch(
