@@ -1,11 +1,11 @@
 'use client';
 
 
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import NavBar from '../../../../components/NavBar';
 
-export default function EditCustomer() {
+function EditCustomerForm() {
 
   const params = useParams();
 
@@ -144,5 +144,13 @@ export default function EditCustomer() {
 
       </main>
     </>
+  );
+}
+
+export default function EditCustomer() {
+  return (
+    <Suspense fallback={<div className="p-10">Loading...</div>}>
+      <EditCustomerForm />
+    </Suspense>
   );
 }
