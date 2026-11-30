@@ -1,10 +1,10 @@
 'use client';
 
-import { Suspense, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import NavBar from '../../../../components/NavBar';
 
-function EditVehicleForm() {
+export default function EditVehicle() {
   const params = useParams();
 
   const [data,setData] =
@@ -149,21 +149,5 @@ function EditVehicleForm() {
 
       </main>
     </>
-  );
-}
-
-export default function EditVehicle() {
-  return (
-    <Suspense fallback={<div className="p-10">Loading...</div>}>
-      <EditVehicleForm />
-    </Suspense>
-  );
-}
-
-export default function EditVehicle() {
-  return (
-    <Suspense fallback={<div className="p-10">Loading...</div>}>
-      <EditVehicleForm />
-    </Suspense>
   );
 }
