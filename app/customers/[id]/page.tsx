@@ -32,24 +32,10 @@ function CustomerTimeline() {
   }, [params]);
 
   if (!data)
-    return (
-      <div className="p-10">
-        Loading...
-      </div>
-    );
+    return <div className="p-10">Loading...</div>;
 
   const customer =
     data.customer;
-
-  const revenue =
-    data.invoices?.reduce(
-      (sum:any,i:any) =>
-        sum +
-        Number(
-          i.invoice_amount || 0,
-        ),
-      0,
-    ) || 0;
 
   return (
     <>
@@ -80,141 +66,57 @@ function CustomerTimeline() {
 
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
 
-          <a href="#quotations"
-             className="bg-white p-6 rounded shadow hover:bg-blue-50">
+          <div className="bg-white p-6 rounded shadow">
             <div>Revenue</div>
-            <div className="text-2xl font-bold">
-              RM {revenue}
+            <div className="text-xl font-bold">
+              RM {data.revenue || 0}
             </div>
-          </a>
+          </div>
 
-          <a href="#quotations"
-             className="bg-white p-6 rounded shadow hover:bg-blue-50">
-            <div>Quotations</div>
-            <div className="text-2xl font-bold">
-              {data.quotations?.length || 0}
+          <div className="bg-white p-6 rounded shadow">
+            <div>Paid</div>
+            <div className="text-xl font-bold text-green-600">
+              RM {data.paid || 0}
             </div>
-          </a>
+          </div>
 
-          <a href="#bookings"
-             className="bg-white p-6 rounded shadow hover:bg-blue-50">
-            <div>Bookings</div>
-            <div className="text-2xl font-bold">
-              {data.bookings?.length || 0}
+          <div className="bg-white p-6 rounded shadow">
+            <div>Outstanding</div>
+            <div className="text-xl font-bold text-red-600">
+              RM {data.outstanding || 0}
             </div>
-          </a>
+          </div>
 
-          <a href="#salesorders"
-             className="bg-white p-6 rounded shadow hover:bg-blue-50">
-            <div>Sales Orders</div>
-            <div className="text-2xl font-bold">
-              {data.salesOrders?.length || 0}
+          <div className="bg-white p-6 rounded shadow">
+            <div>Profit</div>
+            <div className="text-xl font-bold text-blue-600">
+              RM {data.profit || 0}
             </div>
-          </a>
+          </div>
 
-          <a href="#invoices"
-             className="bg-white p-6 rounded shadow hover:bg-blue-50">
+          <div className="bg-white p-6 rounded shadow">
+            <div>Margin %</div>
+            <div className="text-xl font-bold">
+              {data.margin || 0}%
+            </div>
+          </div>
+
+          <div className="bg-white p-6 rounded shadow">
             <div>Invoices</div>
-            <div className="text-2xl font-bold">
+            <div className="text-xl font-bold">
               {data.invoices?.length || 0}
             </div>
-          </a>
+          </div>
 
-          <a href="#deliveries"
-             className="bg-white p-6 rounded shadow hover:bg-blue-50">
+          <div className="bg-white p-6 rounded shadow">
             <div>Deliveries</div>
-            <div className="text-2xl font-bold">
+            <div className="text-xl font-bold">
               {data.deliveries?.length || 0}
             </div>
-          </a>
+          </div>
 
-        </div>
-
-        <div id="quotations" className="bg-white p-6 rounded shadow mb-4">
-          <h3 className="font-bold mb-3">
-            Quotations
-          </h3>
-
-          {data.quotations?.map((q:any)=>(
-            <Link
-              key={q.id}
-              href={`/quotations/${q.id}`}
-              className="block border-b py-2 hover:bg-blue-50"
-            >
-              <div>{q.quotation_no}</div>
-              <div>RM {q.selling_price}</div>
-              <div>{q.status}</div>
-            </Link>
-          ))}
-        </div>
-
-        <div id="bookings" className="bg-white p-6 rounded shadow mb-4">
-          <h3 className="font-bold mb-3">
-            Bookings
-          </h3>
-
-          {data.bookings?.map((b:any)=>(
-            <Link
-              key={b.id}
-              href={`/bookings/${b.id}`}
-              className="block border-b py-2 hover:bg-blue-50"
-            >
-              <div>{b.booking_no}</div>
-              <div>RM {b.booking_amount}</div>
-            </Link>
-          ))}
-        </div>
-
-        <div id="salesorders" className="bg-white p-6 rounded shadow mb-4">
-          <h3 className="font-bold mb-3">
-            Sales Orders
-          </h3>
-
-          {data.salesOrders?.map((s:any)=>(
-            <Link
-              key={s.id}
-              href={`/sales-orders/${s.id}`}
-              className="block border-b py-2 hover:bg-blue-50"
-            >
-              <div>{s.sales_order_no}</div>
-              <div>RM {s.selling_price}</div>
-            </Link>
-          ))}
-        </div>
-
-        <div id="invoices" className="bg-white p-6 rounded shadow mb-4">
-          <h3 className="font-bold mb-3">
-            Invoices
-          </h3>
-
-          {data.invoices?.map((i:any)=>(
-            <Link
-              key={i.id}
-              href={`/invoices/${i.id}`}
-              className="block border-b py-2 hover:bg-blue-50"
-            >
-              <div>{i.invoice_no}</div>
-              <div>RM {i.invoice_amount}</div>
-            </Link>
-          ))}
-        </div>
-
-        <div id="deliveries" className="bg-white p-6 rounded shadow mb-4">
-          <h3 className="font-bold mb-3">
-            Deliveries
-          </h3>
-
-          {data.deliveries?.map((d:any)=>(
-            <Link
-              key={d.id}
-              href={`/deliveries/${d.id}`}
-              className="block border-b py-2 hover:bg-blue-50"
-            >
-              <div>{d.delivery_no}</div>
-            </Link>
-          ))}
         </div>
 
       </main>

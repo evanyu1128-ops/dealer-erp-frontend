@@ -4,26 +4,27 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import NavBar from '../../components/NavBar';
 import StatusBadge from '../../components/StatusBadge';
+import { apiFetch } from '../../lib/api';
 
 export default function BookingsPage() {
-  const [bookings, setBookings] =
+
+  const [bookings,setBookings] =
     useState<any[]>([]);
 
   useEffect(() => {
-    const token =
-      localStorage.getItem('token');
 
-    fetch(
+    apiFetch(
       'https://dealer-erp-production.up.railway.app/bookings',
-      {
-        headers: {
-          Authorization:
-            `Bearer ${token}`,
-        },
-      },
     )
-      .then((r) => r.json())
-      .then(setBookings);
+      .then((r)=>r.json())
+      .then((data)=>
+        setBookings(
+          Array.isArray(data)
+            ? data
+            : [],
+        ),
+      );
+
   }, []);
 
   return (
@@ -49,7 +50,7 @@ export default function BookingsPage() {
 
         <div className="space-y-4">
 
-          {bookings.map((b) => (
+          {bookings.map((b)=>(
             <Link
               href={`/bookings/${b.id}`}
               key={b.id}
@@ -74,6 +75,7 @@ export default function BookingsPage() {
                 </p>
 
               </div>
+
             </Link>
           ))}
 
