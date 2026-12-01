@@ -6,7 +6,7 @@ import { apiFetch } from '../../lib/api';
 
 export default function Dashboard() {
 
-  const [collections,setCollections] =
+  const [data,setData] =
     useState<any>(null);
 
   useEffect(() => {
@@ -15,15 +15,15 @@ export default function Dashboard() {
       'https://dealer-erp-production.up.railway.app/reports/collections-dashboard'
     )
       .then(r => r.json())
-      .then(setCollections)
+      .then(setData)
       .catch(console.error);
 
   }, []);
 
-  if (!collections)
+  if (!data)
     return (
       <div className="p-10">
-        Loading dashboard...
+        Loading...
       </div>
     );
 
@@ -37,47 +37,47 @@ export default function Dashboard() {
           Management Dashboard
         </h1>
 
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
 
           <div className="bg-white p-6 rounded shadow">
             <div>Revenue</div>
             <div className="text-2xl font-bold">
-              RM {collections.revenue}
+              RM {data.revenue}
             </div>
           </div>
 
           <div className="bg-white p-6 rounded shadow">
             <div>Paid</div>
             <div className="text-2xl font-bold text-green-600">
-              RM {collections.paid}
+              RM {data.paid}
             </div>
           </div>
 
           <div className="bg-white p-6 rounded shadow">
             <div>Outstanding</div>
             <div className="text-2xl font-bold text-red-600">
-              RM {collections.outstanding}
+              RM {data.outstanding}
             </div>
           </div>
 
           <div className="bg-white p-6 rounded shadow">
             <div>Collection %</div>
             <div className="text-2xl font-bold">
-              {collections.collectionRate}%
+              {data.collectionRate}%
             </div>
           </div>
 
           <div className="bg-white p-6 rounded shadow">
             <div>Invoices</div>
             <div className="text-2xl font-bold">
-              {collections.invoiceCount}
+              {data.invoiceCount}
             </div>
           </div>
 
           <div className="bg-white p-6 rounded shadow">
             <div>Receipts</div>
             <div className="text-2xl font-bold">
-              {collections.receiptCount}
+              {data.receiptCount}
             </div>
           </div>
 

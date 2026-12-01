@@ -1,0 +1,10 @@
+app/bookings/[id]/page.tsx
+app/bookings/new/page.tsx
+app/customers/[id]/page.tsx
+app/customers/edit/[id]/page.tsx
+app/customers/new/page.tsx
+app/deals/[customerId]/page.tsx
+app/deliveries/[id]/page.tsx
+app/deliveries/new/page.tsx
+app/deliveries/page.tsx
+app/invoices/[id]/page.tsx
