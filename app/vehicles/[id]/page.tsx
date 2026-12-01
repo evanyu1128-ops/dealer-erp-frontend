@@ -123,6 +123,49 @@ function VehicleDetails() {
 
         </div>
 
+
+
+        <div className="bg-white p-6 rounded shadow mb-6">
+
+          <h2 className="text-xl font-bold mb-4">
+            Deal Lifecycle
+          </h2>
+
+          <p>
+            Customer:
+            {data.customer_code}
+            {' - '}
+            {data.customer_name}
+          </p>
+
+          <p>QT: {data.quotation_no}</p>
+
+          <p>BK: {data.booking_no}</p>
+
+          <p>SO: {data.sales_order_no}</p>
+
+          <p>INV: {data.invoice_no}</p>
+
+          <p>DO: {data.delivery_no}</p>
+
+          <p>
+            Paid:
+            RM {data.paid}
+          </p>
+
+          <p>
+            Outstanding:
+            RM {data.outstanding}
+          </p>
+
+          <p>
+            Current Stage:
+            {data.current_stage}
+          </p>
+
+        </div>
+
+
         <div className="bg-white p-6 rounded shadow">
 
           <h2 className="text-xl font-bold mb-4">
