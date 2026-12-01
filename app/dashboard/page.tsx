@@ -74,6 +74,13 @@ export default function Dashboard() {
             </div>
           </div>
 
+          <div className="bg-white p-6 rounded shadow">
+            <div>Receipts</div>
+            <div className="text-2xl font-bold">
+              {collections.receiptCount}
+            </div>
+          </div>
+
         </div>
 
       </main>
