@@ -1,0 +1,22 @@
+Management Dashboard V5
+
+Revenue
+Paid
+Outstanding
+Collection %
+
+Gross Profit
+
+Top Customer
+
+Top Vehicle
+
+Top Source
+
+Worst Debtor
+
+Vehicles Delivered
+
+Invoice Aging
+
+Most Profitable Deal

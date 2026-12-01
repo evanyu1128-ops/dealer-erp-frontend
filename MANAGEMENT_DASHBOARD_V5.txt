@@ -1,0 +1,19 @@
+Collections
+
+Revenue
+Paid
+Outstanding
+Collection %
+
+Top Customer
+
+Revenue
+Outstanding
+Collection %
+
+Top Vehicle
+
+Profit
+Margin %
+
+One Dashboard

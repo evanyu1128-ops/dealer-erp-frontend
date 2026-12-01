@@ -53,8 +53,8 @@ export default function TopCustomers() {
             </p>
 
             <p>
-              Invoices:
-              {c.invoices}
+              Collection:
+              {c.collectionRate}%
             </p>
 
           </div>
