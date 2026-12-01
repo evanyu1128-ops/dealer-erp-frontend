@@ -1,0 +1,31 @@
+Vehicle 360 V3
+
+Customer
+
+Quotation
+
+Booking
+
+Sales Order
+
+Invoice
+
+Delivery
+
+Paid
+
+Outstanding
+
+Current Stage
+
+Days In Stock
+
+Profit
+
+Margin
+
+Investment
+
+Single Source Of Truth
+
+No Hardcoded Values
