@@ -1,0 +1,33 @@
+Deal Intelligence Engine
+
+Vehicle
+
+Source
+
+Purchase Price
+
+Labour Cost
+
+Parts Cost
+
+Investment Cost
+
+Sale Price
+
+Profit
+
+Margin %
+
+Customer
+
+Invoice
+
+Paid
+
+Outstanding
+
+Current Stage
+
+Days In Stock
+
+Days Outstanding

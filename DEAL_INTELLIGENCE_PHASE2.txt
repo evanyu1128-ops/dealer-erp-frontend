@@ -1,0 +1,88 @@
+Vehicle 360 V2
+
+Customer
+
+Source
+
+Purchase Price
+
+Labour Cost
+
+Parts Cost
+
+Investment Cost
+
+Sale Price
+
+Gross Profit
+
+Margin %
+
+Paid
+
+Outstanding
+
+Current Stage
+
+Days In Stock
+
+Days Outstanding
+
+Quotation
+
+Booking
+
+Sales Order
+
+Invoice
+
+Receipt
+
+Delivery
+
+--------------------------------
+
+Customer 360 V2
+
+Revenue
+
+Paid
+
+Outstanding
+
+Profit
+
+Margin %
+
+Vehicles Purchased
+
+Vehicles Delivered
+
+Current Deals
+
+Collection %
+
+--------------------------------
+
+Deal Intelligence Engine
+
+Source
+↓
+Purchase
+↓
+Workshop
+↓
+Quotation
+↓
+Booking
+↓
+Sales Order
+↓
+Invoice
+↓
+Receipt
+↓
+Delivery
+
+Fully Dynamic
+No Hardcoded Values
