@@ -1,0 +1,28 @@
+1. Convert all fetch() to apiFetch()
+
+2. Dashboard V2
+   Revenue
+   Paid
+   Outstanding
+   Collection %
+   Gross Profit
+   Average Margin
+
+3. Top Customers
+   Revenue
+   Outstanding
+   Profit
+
+4. Top Vehicles
+   Profit
+   Margin
+
+5. Top Sources
+   Facebook
+   Mudah
+   Referral
+   Walk-In
+
+6. Invoice Aging
+
+7. Monthly Performance

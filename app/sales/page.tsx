@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import NavBar from '../../components/NavBar';
 import StatusBadge from '../../components/StatusBadge';
+import { apiFetch } from '../../lib/api';
 
 export default function SalesPage() {
   const [quotations, setQuotations] =
@@ -19,7 +20,7 @@ export default function SalesPage() {
     const token =
       localStorage.getItem('token');
 
-    fetch(
+    apiFetch(
       'https://dealer-erp-production.up.railway.app/quotations',
       {
         headers: {
@@ -30,7 +31,7 @@ export default function SalesPage() {
       .then((r) => r.json())
       .then(setQuotations);
 
-    fetch(
+    apiFetch(
       'https://dealer-erp-production.up.railway.app/sales-orders',
       {
         headers: {
@@ -41,7 +42,7 @@ export default function SalesPage() {
       .then((r) => r.json())
       .then(setOrders);
 
-    fetch(
+    apiFetch(
       'https://dealer-erp-production.up.railway.app/invoices',
       {
         headers: {

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import NavBar from '../../components/NavBar';
 import StatusBadge from '../../components/StatusBadge';
+import { apiFetch } from '../../lib/api';
 
 export default function DeliveriesPage() {
   const [deliveries, setDeliveries] =
@@ -13,7 +14,7 @@ export default function DeliveriesPage() {
     const token =
       localStorage.getItem('token');
 
-    fetch(
+    apiFetch(
       'https://dealer-erp-production.up.railway.app/deliveries',
       {
         headers: {

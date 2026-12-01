@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import NavBar from '../../components/NavBar';
 import StatusBadge from '../../components/StatusBadge';
+import { apiFetch } from '../../lib/api';
 
 export default function WorkshopPage() {
 
@@ -14,7 +15,7 @@ export default function WorkshopPage() {
     const token =
       localStorage.getItem('token');
 
-    fetch(
+    apiFetch(
       'https://dealer-erp-production.up.railway.app/job-cards',
       {
         headers:{
