@@ -1,0 +1,44 @@
+1. Dashboard V2
+
+Revenue
+Paid
+Outstanding
+Collection %
+
+Gross Profit
+Average Margin %
+
+Vehicles Delivered
+
+Invoices
+Receipts
+
+Top Customer
+Top Vehicle
+
+2. Top Customers Ranking
+
+Revenue
+Outstanding
+Profit
+
+3. Top Vehicles Ranking
+
+Profit
+Margin %
+
+4. Top Sources Ranking
+
+Facebook
+Mudah
+Referral
+Walk-In
+
+5. Invoice Aging
+
+0-30
+31-60
+61-90
+90+
+
+6. Monthly Performance
