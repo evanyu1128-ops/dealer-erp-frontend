@@ -1,0 +1,45 @@
+Deal Intelligence Engine
+
+Source
+
+Vehicle
+
+Purchase Price
+
+Labour Cost
+
+Parts Cost
+
+Investment Cost
+
+Customer
+
+Quotation
+
+Booking
+
+Sales Order
+
+Invoice
+
+Receipt
+
+Sale Price
+
+Paid
+
+Outstanding
+
+Profit
+
+Margin %
+
+Current Stage
+
+Days In Stock
+
+Days Outstanding
+
+All Dynamic
+
+No Hardcoded Values

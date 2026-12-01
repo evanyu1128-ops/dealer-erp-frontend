@@ -1,0 +1,45 @@
+Deal Intelligence Engine
+
+Single Source Of Truth
+
+Source
+
+Vehicle
+
+Customer
+
+Purchase
+
+Labour
+
+Parts
+
+Investment
+
+Quotation
+
+Booking
+
+Sales Order
+
+Invoice
+
+Receipt
+
+Paid
+
+Outstanding
+
+Profit
+
+Margin
+
+Current Stage
+
+Days In Stock
+
+Days Outstanding
+
+All Dynamic
+
+No Hardcoded Values

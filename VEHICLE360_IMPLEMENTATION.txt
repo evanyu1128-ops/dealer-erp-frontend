@@ -1,0 +1,39 @@
+Vehicle 360
+
+Source
+
+Seller
+
+Purchase Cost
+
+Labour Cost
+
+Parts Cost
+
+Investment Cost
+
+Customer
+
+Quotation
+
+Booking
+
+Sales Order
+
+Invoice
+
+Paid
+
+Outstanding
+
+Profit
+
+Margin %
+
+Current Stage
+
+Days In Stock
+
+Dynamic Only
+
+No Hardcoded Values

@@ -1,0 +1,29 @@
+Vehicle 360 V2
+
+Source
+Seller
+
+Purchase
+Labour
+Parts
+
+Investment
+
+Customer
+
+Quotation
+Booking
+Sales Order
+Invoice
+
+Paid
+Outstanding
+
+Profit
+Margin
+
+Current Stage
+
+Days In Stock
+
+Dynamic Only

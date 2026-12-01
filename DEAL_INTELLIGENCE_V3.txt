@@ -1,0 +1,59 @@
+Vehicle 360
+
+Source
+
+Purchase Price
+
+Labour Cost
+
+Parts Cost
+
+Investment Cost
+
+Customer
+
+Quotation
+
+Booking
+
+Sales Order
+
+Invoice
+
+Paid
+
+Outstanding
+
+Profit
+
+Margin
+
+Current Stage
+
+--------------------------------
+
+Customer 360
+
+Revenue
+
+Paid
+
+Outstanding
+
+Profit
+
+Margin
+
+Vehicles
+
+Deals
+
+Collection %
+
+--------------------------------
+
+Deal Intelligence Engine
+
+Single Source Of Truth
+
+No Hardcoded Values

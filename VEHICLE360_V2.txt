@@ -1,0 +1,35 @@
+Vehicle 360 V2
+
+Source
+
+Purchase Cost
+
+Labour Cost
+
+Parts Cost
+
+Investment Cost
+
+Sale Price
+
+Profit
+
+Margin %
+
+Customer
+
+Quotation
+
+Booking
+
+Sales Order
+
+Invoice
+
+Receipt
+
+Outstanding
+
+Current Stage
+
+Days In Stock
