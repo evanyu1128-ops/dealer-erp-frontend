@@ -193,6 +193,34 @@ function CustomerTimeline() {
 
  ))}
 
+ {data.receipts?.map((r:any) => (
+
+ <div key={r.id}
+
+ className="bg-white p-4 rounded shadow border-l-4 border-emerald-600">
+
+ <div className="font-bold">
+
+ RECEIPT - {r.receipt_no}
+
+ </div>
+
+ <div>
+
+ RM {r.amount}
+
+ </div>
+
+ <div>
+
+ {r.payment_method}
+
+ </div>
+
+ </div>
+
+ ))}
+
  {data.salesOrders?.map((s:any) => (
 
  <div key={s.id}
