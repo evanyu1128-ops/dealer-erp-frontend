@@ -79,15 +79,17 @@ function ReceiptDetails() {
      <hr className="my-4" />
 
      <p>
-      Invoice ID:
+      Invoice:
       {' '}
-      {receipt.invoice_id}
+      {receipt.invoice?.invoice_no || receipt.invoice_id}
      </p>
 
      <p>
-      Customer ID:
+      Customer:
       {' '}
-      {receipt.customer_id}
+      {receipt.customer
+        ? `${receipt.customer.customer_code} - ${receipt.customer.name}`
+        : receipt.customer_id}
      </p>
 
     </div>
