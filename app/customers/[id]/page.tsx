@@ -158,9 +158,10 @@ function CustomerTimeline() {
 
 {data.timelineEvents?.map((e:any,index:number) => (
 
-<div
+<Link
  key={index}
- className="bg-white p-4 rounded shadow border-l-4 border-indigo-600"
+href={e.link || '#'}
+className="block bg-white p-4 rounded shadow border-l-4 border-indigo-600 hover:bg-indigo-50 cursor-pointer transition"
 >
 
  <div className="text-sm text-gray-500">
@@ -185,7 +186,7 @@ function CustomerTimeline() {
 
  )}
 
-</div>
+</Link>
 
 ))}
 
