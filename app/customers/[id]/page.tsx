@@ -153,7 +153,45 @@ function CustomerTimeline() {
  Customer Journey Timeline
  </h2>
 
- <div className="space-y-3">
+ 
+<div className="space-y-3">
+
+{data.timelineEvents?.map((e:any,index:number) => (
+
+<div
+ key={index}
+ className="bg-white p-4 rounded shadow border-l-4 border-indigo-600"
+>
+
+ <div className="text-sm text-gray-500">
+
+ {new Date(e.date).toLocaleDateString()}
+
+ </div>
+
+ <div className="font-bold">
+
+ {e.type} - {e.reference}
+
+ </div>
+
+ {e.amount > 0 && (
+
+ <div>
+
+ RM {e.amount}
+
+ </div>
+
+ )}
+
+</div>
+
+))}
+
+</div>
+
+<div className="hidden">
 
  {data.deliveries?.map((d:any) => (
 
