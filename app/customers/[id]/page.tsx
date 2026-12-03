@@ -3,6 +3,7 @@
 import { Suspense } from 'react';
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
+import Link from 'next/link';
 import NavBar from '../../../components/NavBar';
 
 function CustomerTimeline() {
@@ -88,6 +89,16 @@ function CustomerTimeline() {
           {customer.name}
         </h2>
 
+ <div className="mb-6">
+  <a
+   href={`/customers/edit/${customer.id}`}
+   className="bg-blue-600 text-white px-4 py-2 rounded inline-block"
+  >
+   Edit Customer
+  </a>
+ </div>
+
+
         <div className="grid grid-cols-2 md:grid-cols-6 gap-4">
 
           <div className="bg-white p-6 rounded shadow">
@@ -134,7 +145,111 @@ function CustomerTimeline() {
 
         </div>
 
-      </main>
+      
+
+ <div className="mt-10">
+
+ <h2 className="text-2xl font-bold mb-4">
+ Customer Journey Timeline
+ </h2>
+
+ <div className="space-y-3">
+
+ {data.deliveries?.map((d:any) => (
+
+ <div key={d.id}
+ className="bg-white p-4 rounded shadow border-l-4 border-green-500">
+
+ <div className="font-bold">
+ DELIVERY - {d.delivery_no}
+ </div>
+
+ <div>
+ {new Date(d.delivery_date).toLocaleDateString()}
+ </div>
+
+ <div>
+ {d.remarks}
+ </div>
+
+ </div>
+
+ ))}
+
+ {data.invoices?.map((i:any) => (
+
+ <div key={i.id}
+ className="bg-white p-4 rounded shadow border-l-4 border-blue-500">
+
+ <div className="font-bold">
+ INVOICE - {i.invoice_no}
+ </div>
+
+ <div>
+ RM {i.invoice_amount}
+ </div>
+
+ </div>
+
+ ))}
+
+ {data.salesOrders?.map((s:any) => (
+
+ <div key={s.id}
+ className="bg-white p-4 rounded shadow border-l-4 border-purple-500">
+
+ <div className="font-bold">
+ SALES ORDER - {s.sales_order_no}
+ </div>
+
+ <div>
+ RM {s.selling_price}
+ </div>
+
+ </div>
+
+ ))}
+
+ {data.bookings?.map((b:any) => (
+
+ <div key={b.id}
+ className="bg-white p-4 rounded shadow border-l-4 border-yellow-500">
+
+ <div className="font-bold">
+ BOOKING - {b.booking_no}
+ </div>
+
+ <div>
+ RM {b.booking_amount}
+ </div>
+
+ </div>
+
+ ))}
+
+ {data.quotations?.map((q:any) => (
+
+ <div key={q.id}
+ className="bg-white p-4 rounded shadow border-l-4 border-gray-500">
+
+ <div className="font-bold">
+ QUOTATION - {q.quotation_no}
+ </div>
+
+ <div>
+ RM {q.selling_price}
+ </div>
+
+ </div>
+
+ ))}
+
+ </div>
+
+ </div>
+
+
+</main>
     </>
   );
 }

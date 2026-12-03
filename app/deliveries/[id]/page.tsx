@@ -47,21 +47,21 @@ function DeliveryDetails() {
           <p>Status: DELIVERED</p>
 
           <p>
-            Sales Order ID:
+            Sales Order:
             {' '}
-            {delivery.sales_order_id}
+            {delivery.sales_order_no}
           </p>
 
           <p>
-            Customer ID:
+            Customer:
             {' '}
-            {delivery.customer_id}
+            {delivery.customer_code} - {delivery.customer_name}
           </p>
 
           <p>
-            Vehicle ID:
+            Vehicle:
             {' '}
-            {delivery.vehicle_id}
+            {delivery.stock_no} - {delivery.registration_no}
           </p>
 
           <p>

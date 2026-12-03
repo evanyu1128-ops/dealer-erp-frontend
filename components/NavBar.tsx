@@ -2,44 +2,58 @@ import Link from 'next/link';
 import LogoutButton from './LogoutButton';
 
 export default function NavBar() {
-  return (
-    <nav className="bg-slate-800 text-white p-4">
-      <div className="flex gap-6 items-center">
 
-        <Link href="/dashboard">
-          Dashboard
-        </Link>
+ return (
 
-        <Link href="/vehicles">
-          Vehicles
-        </Link>
+  <nav className="bg-slate-800 text-white p-4">
 
-        <Link href="/customers">
-          Customers
-        </Link>
+   <div className="flex gap-6 items-center flex-wrap">
 
-        <Link href="/bookings">
-          Bookings
-        </Link>
+    <Link href="/dashboard">
+     Dashboard
+    </Link>
 
-        <Link href="/deliveries">
-          Deliveries
-        </Link>
+    <Link href="/vehicles">
+     Vehicles
+    </Link>
 
-        <Link href="/workshop">
-          Workshop
-        </Link>
+    <Link href="/customers">
+     Customers
+    </Link>
 
-        <Link href="/sales">
-          Sales
-        </Link>
+    <Link href="/bookings">
+     Bookings
+    </Link>
 
-        <Link href="/reports">
-          Reports
-        </Link>
+    <Link href="/deliveries">
+     Deliveries
+    </Link>
 
-        <LogoutButton />
-      </div>
-    </nav>
-  );
+    <Link href="/workshop">
+     Workshop
+    </Link>
+
+    <Link href="/sales">
+     Sales
+    </Link>
+
+    <Link href="/reports">
+     Reports
+    </Link>
+
+    <Link
+     href="/audit-logs"
+     className="font-semibold text-yellow-300"
+    >
+     Audit History
+    </Link>
+
+    <LogoutButton />
+
+   </div>
+
+  </nav>
+
+ );
+
 }
