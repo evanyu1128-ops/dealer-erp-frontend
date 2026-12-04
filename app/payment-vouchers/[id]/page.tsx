@@ -3,6 +3,7 @@
 import { Suspense } from 'react';
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
+import Link from 'next/link';
 import NavBar from '../../../components/NavBar';
 
 function PaymentVoucherDetails() {
@@ -73,17 +74,32 @@ function PaymentVoucherDetails() {
 
           <p>
             <strong>Receipt:</strong>{' '}
-            {paymentVoucher.receipt_no || paymentVoucher.receipt_id?.slice(0,8)}
+            <Link
+              href={`/receipts/${paymentVoucher.receipt_id}`}
+              className="text-blue-600 underline"
+            >
+              {paymentVoucher.receipt_no || paymentVoucher.receipt_id?.slice(0,8)}
+            </Link>
           </p>
 
           <p>
             <strong>Invoice:</strong>{' '}
-            {paymentVoucher.invoice_no || paymentVoucher.invoice_id?.slice(0,8)}
+            <Link
+              href={`/invoices/${paymentVoucher.invoice_id}`}
+              className="text-blue-600 underline"
+            >
+              {paymentVoucher.invoice_no || paymentVoucher.invoice_id?.slice(0,8)}
+            </Link>
           </p>
 
           <p>
             <strong>Customer:</strong>{' '}
-            {paymentVoucher.customer_name || paymentVoucher.customer_code || paymentVoucher.customer_id?.slice(0,8)}
+            <Link
+              href={`/customers/${paymentVoucher.customer_id}`}
+              className="text-blue-600 underline"
+            >
+              {paymentVoucher.customer_name || paymentVoucher.customer_code || paymentVoucher.customer_id?.slice(0,8)}
+            </Link>
           </p>
 
         </div>
