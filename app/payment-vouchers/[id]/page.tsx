@@ -5,114 +5,103 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import NavBar from '../../../components/NavBar';
 
-function ReceiptDetails() {
+function PaymentVoucherDetails() {
+  const params = useParams();
 
- const params = useParams();
+  const [paymentVoucher, setPaymentVoucher] =
+    useState<any>(null);
 
- const [paymentVoucher, setReceipt] =
-  useState<any>(null);
+  useEffect(() => {
+    const token =
+      localStorage.getItem('token');
 
- useEffect(() => {
+    fetch(
+      `https://dealer-erp-production.up.railway.app/payment-vouchers/${params.id}`,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      },
+    )
+      .then((r) => r.json())
+      .then(setPaymentVoucher);
+  }, [params]);
 
-  const token =
-   localStorage.getItem('token');
+  if (!paymentVoucher) {
+    return (
+      <div className="p-10">
+        Loading...
+      </div>
+    );
+  }
 
-  fetch(
-   `https://dealer-erp-production.up.railway.app/payment-vouchers/${params.id}`,
-   {
-    headers: {
-     Authorization:
-      `Bearer ${token}`,
-    },
-   },
-  )
-   .then(r => r.json())
-   .then(setReceipt);
-
- }, [params]);
-
- if (!paymentVoucher)
   return (
-   <div className="p-10">
-    Loading...
-   </div>
+    <>
+      <NavBar />
+
+      <main className="p-10 min-h-screen bg-gray-100">
+        <h1 className="text-4xl font-bold mb-6">
+          {paymentVoucher.voucher_no}
+        </h1>
+
+        <div className="bg-white p-6 rounded shadow space-y-2">
+
+          <p>
+            <strong>Amount:</strong> RM {paymentVoucher.amount}
+          </p>
+
+          <p>
+            <strong>Payment Method:</strong> {paymentVoucher.payment_method}
+          </p>
+
+          <p>
+            <strong>Reference No:</strong> {paymentVoucher.reference_no}
+          </p>
+
+          <p>
+            <strong>Status:</strong> {paymentVoucher.status}
+          </p>
+
+          <p>
+            <strong>Voucher Date:</strong>{' '}
+            {new Date(
+              paymentVoucher.voucher_date,
+            ).toLocaleDateString()}
+          </p>
+
+          <hr className="my-4" />
+
+          <p>
+            <strong>Receipt ID:</strong>{' '}
+            {paymentVoucher.receipt_id}
+          </p>
+
+          <p>
+            <strong>Invoice ID:</strong>{' '}
+            {paymentVoucher.invoice_id}
+          </p>
+
+          <p>
+            <strong>Customer ID:</strong>{' '}
+            {paymentVoucher.customer_id}
+          </p>
+
+        </div>
+      </main>
+    </>
   );
-
- return (
-  <>
-   <NavBar />
-
-   <main className="p-10 min-h-screen bg-gray-100">
-
-    <h1 className="text-4xl font-bold mb-6">
-     {paymentVoucher.paymentVoucher_no}
-    </h1>
-
-    <div className="bg-white p-6 rounded shadow">
-
-     <p>
-      Amount:
-      {' '}
-      RM {paymentVoucher.amount}
-     </p>
-
-     <p>
-      Payment Method:
-      {' '}
-      {paymentVoucher.payment_method}
-     </p>
-
-     <p>
-      Status:
-      {' '}
-      {paymentVoucher.status}
-     </p>
-
-     <p>
-      Receipt Date:
-      {' '}
-      {new Date(
-       paymentVoucher.paymentVoucher_date,
-      ).toLocaleDateString()}
-     </p>
-
-     <hr className="my-4" />
-
-     <p>
-      Invoice:
-      {' '}
-      {paymentVoucher.invoice?.invoice_no || paymentVoucher.invoice_id}
-     </p>
-
-     <p>
-      Customer:
-      {' '}
-      {paymentVoucher.customer
-        ? `${paymentVoucher.customer.customer_code} - ${paymentVoucher.customer.name}`
-        : paymentVoucher.customer_id}
-     </p>
-
-    </div>
-
-   </main>
-
-  </>
- );
-
 }
 
-export default function ReceiptPage() {
-
- return (
-  <Suspense
-   fallback={
-    <div className="p-10">
-     Loading...
-    </div>
-   }
-  >
-   <ReceiptDetails />
-  </Suspense>
- );
-
+export default function PaymentVoucherPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="p-10">
+          Loading...
+        </div>
+      }
+    >
+      <PaymentVoucherDetails />
+    </Suspense>
+  );
 }
