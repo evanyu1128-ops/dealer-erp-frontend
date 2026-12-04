@@ -55,7 +55,7 @@ function PaymentVoucherDetails() {
           </p>
 
           <p>
-            <strong>Reference No:</strong> {paymentVoucher.reference_no}
+            <strong>Payment Reference:</strong> {paymentVoucher.reference_no}
           </p>
 
           <p>
@@ -72,17 +72,17 @@ function PaymentVoucherDetails() {
           <hr className="my-4" />
 
           <p>
-            <strong>Receipt ID:</strong>{' '}
+            <strong>Receipt:</strong>{' '}
             {paymentVoucher.receipt_id}
           </p>
 
           <p>
-            <strong>Invoice ID:</strong>{' '}
+            <strong>Invoice:</strong>{' '}
             {paymentVoucher.invoice_id}
           </p>
 
           <p>
-            <strong>Customer ID:</strong>{' '}
+            <strong>Customer:</strong>{' '}
             {paymentVoucher.customer_id}
           </p>
 

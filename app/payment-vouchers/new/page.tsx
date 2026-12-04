@@ -146,7 +146,7 @@ export default function NewPaymentVoucherPage() {
 
      <input
       className="border p-2 w-full"
-      placeholder="Reference No"
+      placeholder="Bank / Cheque / Transaction Reference"
       value={referenceNo}
       onChange={(e) =>
        setReferenceNo(
