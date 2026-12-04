@@ -2,11 +2,8 @@ import Link from 'next/link';
 import LogoutButton from './LogoutButton';
 
 export default function NavBar() {
-
  return (
-
   <nav className="bg-slate-800 text-white p-4">
-
    <div className="flex gap-6 items-center flex-wrap">
 
     <Link href="/dashboard">
@@ -37,6 +34,18 @@ export default function NavBar() {
      Sales
     </Link>
 
+    <Link href="/receipts">
+     Receipts
+    </Link>
+
+    <Link href="/payment-vouchers">
+     Payment Vouchers
+    </Link>
+
+    <Link href="/invoice-aging">
+     Invoice Aging
+    </Link>
+
     <Link href="/reports">
      Reports
     </Link>
@@ -51,9 +60,6 @@ export default function NavBar() {
     <LogoutButton />
 
    </div>
-
   </nav>
-
  );
-
 }
