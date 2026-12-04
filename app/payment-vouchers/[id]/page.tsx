@@ -73,17 +73,17 @@ function PaymentVoucherDetails() {
 
           <p>
             <strong>Receipt:</strong>{' '}
-            {paymentVoucher.receipt_id?.slice(0,8)}
+            {paymentVoucher.receipt_no || paymentVoucher.receipt_id?.slice(0,8)}
           </p>
 
           <p>
             <strong>Invoice:</strong>{' '}
-            {paymentVoucher.invoice_id?.slice(0,8)}
+            {paymentVoucher.invoice_no || paymentVoucher.invoice_id?.slice(0,8)}
           </p>
 
           <p>
             <strong>Customer:</strong>{' '}
-            {paymentVoucher.customer_id?.slice(0,8)}
+            {paymentVoucher.customer_name || paymentVoucher.customer_code || paymentVoucher.customer_id?.slice(0,8)}
           </p>
 
         </div>
