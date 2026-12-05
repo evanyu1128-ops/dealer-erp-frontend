@@ -139,15 +139,60 @@ function VehicleDetails() {
             {data.customer_name}
           </p>
 
-          <p>QT: {data.quotation_no}</p>
+          <p>
+QT:
+{data.quotation_id ? (
+<Link href={`/quotations/${data.quotation_id}`}>
+{data.quotation_no}
+</Link>
+) : (
+data.quotation_no
+)}
+</p>
 
-          <p>BK: {data.booking_no}</p>
+          <p>
+BK:
+{data.booking_id ? (
+<Link href={`/bookings/${data.booking_id}`}>
+{data.booking_no}
+</Link>
+) : (
+data.booking_no
+)}
+</p>
 
-          <p>SO: {data.sales_order_no}</p>
+          <p>
+SO:
+{data.sales_order_id ? (
+<Link href={`/sales-orders/${data.sales_order_id}`}>
+{data.sales_order_no}
+</Link>
+) : (
+data.sales_order_no
+)}
+</p>
 
-          <p>INV: {data.invoice_no}</p>
+          <p>
+INV:
+{data.invoice_id ? (
+<Link href={`/invoices/${data.invoice_id}`}>
+{data.invoice_no}
+</Link>
+) : (
+data.invoice_no
+)}
+</p>
 
-          <p>DO: {data.delivery_no}</p>
+          <p>
+DO:
+{data.delivery_id ? (
+<Link href={`/deliveries/${data.delivery_id}`}>
+{data.delivery_no}
+</Link>
+) : (
+data.delivery_no
+)}
+</p>
 
           <p>
             Paid:
