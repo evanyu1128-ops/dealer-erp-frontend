@@ -34,6 +34,13 @@ export default function NavBar() {
      Sales
     </Link>
 
+ <Link href="/invoices">
+
+ Invoices
+
+ </Link>
+
+
     <Link href="/receipts">
      Receipts
     </Link>
