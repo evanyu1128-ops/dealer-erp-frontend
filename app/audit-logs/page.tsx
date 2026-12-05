@@ -180,7 +180,7 @@ console.log('AUDIT API', data);
 <div className="col-span-2">
 
 <h3 className="font-bold mb-4">
-Changed Fields
+Field Comparison
 </h3>
 
 {getChangedFields(
@@ -201,7 +201,7 @@ Changed Fields
 
  <div>
 
-  <div className="text-red-600 font-bold">
+  <div className="text-red-700 font-bold uppercase">
    OLD
   </div>
 
@@ -215,7 +215,7 @@ Changed Fields
 
  <div>
 
-  <div className="text-green-600 font-bold">
+  <div className="text-green-700 font-bold uppercase">
    NEW
   </div>
 
