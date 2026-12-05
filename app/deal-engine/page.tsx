@@ -1,42 +1,111 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import NavBar from '../../components/NavBar';
+import { apiFetch } from '../../lib/api';
 
 export default function DealEngine() {
+  const [deals, setDeals] =
+    useState<any[]>([]);
+
+  useEffect(() => {
+    apiFetch(
+      'https://dealer-erp-production.up.railway.app/reports/deal-engine'
+    )
+      .then(r => r.json())
+      .then(setDeals);
+  }, []);
 
   return (
     <>
       <NavBar />
 
-      <main className="p-10">
+      <main className="p-10 min-h-screen bg-slate-50">
 
         <h1 className="text-4xl font-bold mb-8">
           Deal Intelligence Engine
         </h1>
 
-        <div className="bg-white p-6 rounded shadow">
+        <div className="space-y-4">
 
-          <p>Vehicle</p>
-          <p>Customer</p>
-          <p>Source</p>
+          {deals.map((d, index) => (
 
-          <p>Purchase</p>
-          <p>Labour</p>
-          <p>Parts</p>
+            <div
+              key={index}
+              className="bg-white p-6 rounded shadow"
+            >
 
-          <p>Investment</p>
+              <div className="flex justify-between mb-2">
 
-          <p>Sale</p>
+                <h2 className="text-xl font-bold">
+                  {d.stock_no}
+                </h2>
 
-          <p>Paid</p>
+                <div className="font-semibold text-blue-600">
+                  {d.stage}
+                </div>
 
-          <p>Outstanding</p>
+              </div>
 
-          <p>Profit</p>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
 
-          <p>Margin</p>
+                <div>
+                  Customer: {d.customer || '-'}
+                </div>
 
-          <p>Current Stage</p>
+                <div>
+                  Source: {d.source || '-'}
+                </div>
+
+                <div>
+                  Plate: {d.registration_no || '-'}
+                </div>
+
+                <div>
+                  Days In Stock: {d.days_in_stock}
+                </div>
+
+                <div>
+                  Purchase: RM {d.purchase}
+                </div>
+
+                <div>
+                  Labour: RM {d.labour}
+                </div>
+
+                <div>
+                  Parts: RM {d.parts}
+                </div>
+
+                <div>
+                  Investment: RM {d.investment}
+                </div>
+
+                <div>
+                  Sale: RM {d.paid + d.outstanding}
+                </div>
+
+                <div>
+                  Paid: RM {d.paid}
+                </div>
+
+                <div>
+                  Outstanding: RM {d.outstanding}
+                </div>
+
+                <div className="font-bold text-green-600">
+                  Profit: RM {d.profit}
+                </div>
+
+                <div className="font-bold">
+                  Margin: {d.margin}%
+                </div>
+
+              </div>
+
+            </div>
+
+          ))}
 
         </div>
 
