@@ -8,6 +8,8 @@ import { apiFetch } from '../../lib/api';
 export default function Dashboard() {
   const [data, setData] = useState<any>(null);
   const [topCustomers, setTopCustomers] = useState<any[]>([]);
+  const [topVehicles, setTopVehicles] = useState<any[]>([]);
+  const [topSources, setTopSources] = useState<any[]>([]);
 
   useEffect(() => {
     apiFetch(
@@ -21,6 +23,18 @@ export default function Dashboard() {
     )
       .then(r => r.json())
       .then(r => setTopCustomers(r.slice(0, 5)));
+
+    apiFetch(
+      'https://dealer-erp-production.up.railway.app/reports/top-vehicles'
+    )
+      .then(r => r.json())
+      .then(r => setTopVehicles(r.slice(0, 5)));
+
+    apiFetch(
+      'https://dealer-erp-production.up.railway.app/reports/top-sources'
+    )
+      .then(r => r.json())
+      .then(r => setTopSources(r.slice(0, 5)));
   }, []);
 
   if (!data)
@@ -112,6 +126,61 @@ export default function Dashboard() {
           ))}
 
         </div>
+
+        <div className="grid md:grid-cols-2 gap-8 mb-8">
+
+          <div className="bg-white rounded shadow p-4">
+            <h2 className="text-2xl font-bold mb-4">
+              Top 5 Vehicles
+            </h2>
+
+            {topVehicles.map((v, idx) => (
+              <div
+                key={idx}
+                className="border-b py-2"
+              >
+                <div className="font-bold">
+                  #{idx + 1} {v.stock_no}
+                </div>
+
+                <div>
+                  {v.registration_no}
+                </div>
+
+                <div className="text-green-600">
+                  RM {v.profit}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="bg-white rounded shadow p-4">
+            <h2 className="text-2xl font-bold mb-4">
+              Top Sources
+            </h2>
+
+            {topSources.map((s, idx) => (
+              <div
+                key={idx}
+                className="border-b py-2"
+              >
+                <div className="font-bold">
+                  #{idx + 1} {s.source}
+                </div>
+
+                <div>
+                  Vehicles: {s.vehicles}
+                </div>
+
+                <div>
+                  RM {s.purchaseCost}
+                </div>
+              </div>
+            ))}
+          </div>
+
+        </div>
+
 
         <h2 className="text-2xl font-bold mb-4">
           Quick Access
