@@ -1,91 +1,76 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-
 import Link from 'next/link';
-
 import NavBar from '../../components/NavBar';
-
 import { apiFetch } from '../../lib/api';
 
 export default function ReceiptsPage() {
+  const [receipts, setReceipts] =
+    useState<any[]>([]);
 
- const [receipts, setReceipts] =
- useState<any[]>([]);
+  useEffect(() => {
+    apiFetch(
+      'https://dealer-erp-production.up.railway.app/receipts',
+    )
+      .then(r => r.json())
+      .then(setReceipts);
+  }, []);
 
- useEffect(() => {
+  return (
+    <>
+      <NavBar />
 
-  apiFetch(
-   'https://dealer-erp-production.up.railway.app/receipts',
-  )
-  .then(r => r.json())
-  .then(setReceipts);
+      <main className="p-10 min-h-screen bg-slate-50">
 
- }, []);
+        <div className="flex justify-between items-center mb-6">
 
- return (
+          <h1 className="text-4xl font-bold">
+            Receipts
+          </h1>
 
- <>
-  <NavBar />
+          <Link
+            href="/receipts/new"
+            className="bg-green-600 text-white px-4 py-2 rounded"
+          >
+            + New Receipt
+          </Link>
 
-  <main className="p-10 min-h-screen bg-slate-50">
+        </div>
 
-   <div className="flex justify-between items-center mb-6">
+        <div className="space-y-4">
 
-    <h1 className="text-4xl font-bold">
-     Receipts
-    </h1>
+          {receipts.map((r) => (
 
-    <Link
-     href="/receipts/new"
-     className="bg-green-600 text-white px-4 py-2 rounded"
-    >
-     + New Receipt
-    </Link>
+            <Link
+              key={r.id}
+              href={`/receipts/${r.id}`}
+              className="block bg-white p-6 rounded shadow hover:shadow-lg hover:bg-slate-50"
+            >
 
-   </div>
+              <h2 className="font-bold text-lg text-blue-600">
+                {r.receipt_no}
+              </h2>
 
-   <div className="space-y-4">
+              <p>
+                Amount: RM {r.amount}
+              </p>
 
-    {receipts.map((r) => (
+              <p>
+                Method: {r.payment_method}
+              </p>
 
-     <div
-      key={r.id}
-      className="bg-white p-6 rounded shadow"
-     >
+              <p>
+                Status: {r.status}
+              </p>
 
-      <h2 className="font-bold">
-       {r.receipt_no}
-      </h2>
+            </Link>
 
-      <p>
-       Amount:
-       {' '}
-       RM {r.amount}
-      </p>
+          ))}
 
-      <p>
-       Method:
-       {' '}
-       {r.payment_method}
-      </p>
+        </div>
 
-      <p>
-       Status:
-       {' '}
-       {r.status}
-      </p>
-
-     </div>
-
-    ))}
-
-   </div>
-
-  </main>
-
- </>
-
- );
-
+      </main>
+    </>
+  );
 }
