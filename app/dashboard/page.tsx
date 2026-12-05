@@ -6,16 +6,21 @@ import NavBar from '../../components/NavBar';
 import { apiFetch } from '../../lib/api';
 
 export default function Dashboard() {
-  const [data, setData] =
-    useState<any>(null);
+  const [data, setData] = useState<any>(null);
+  const [topCustomers, setTopCustomers] = useState<any[]>([]);
 
   useEffect(() => {
     apiFetch(
       'https://dealer-erp-production.up.railway.app/reports/collections-dashboard'
     )
       .then(r => r.json())
-      .then(setData)
-      .catch(console.error);
+      .then(setData);
+
+    apiFetch(
+      'https://dealer-erp-production.up.railway.app/reports/top-customers'
+    )
+      .then(r => r.json())
+      .then(r => setTopCustomers(r.slice(0, 5)));
   }, []);
 
   if (!data)
@@ -28,7 +33,7 @@ export default function Dashboard() {
       <main className="p-10 min-h-screen bg-slate-50">
 
         <h1 className="text-4xl font-bold mb-8">
-          Management Dashboard
+          Executive Dashboard
         </h1>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
@@ -74,6 +79,37 @@ export default function Dashboard() {
               {data.receiptCount}
             </div>
           </div>
+
+        </div>
+
+        <h2 className="text-2xl font-bold mb-4">
+          Top 5 Customers
+        </h2>
+
+        <div className="bg-white rounded shadow mb-8">
+
+          {topCustomers.map((c, idx) => (
+
+            <div
+              key={idx}
+              className="p-4 border-b"
+            >
+
+              <div className="font-bold">
+                #{idx + 1} {c.customer_code}
+              </div>
+
+              <div>
+                {c.name}
+              </div>
+
+              <div className="text-green-600">
+                Revenue: RM {c.revenue}
+              </div>
+
+            </div>
+
+          ))}
 
         </div>
 
