@@ -40,7 +40,7 @@ export default function Customer360() {
         <div className="bg-white p-6 rounded shadow mb-6">
 
           <label className="font-bold">
-            Select Customer
+            Select Customer (dashboard loads automatically after selection)
           </label>
 
           <select
