@@ -1,31 +1,25 @@
 'use client';
 
-import { useEffect,useState } from 'react';
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import NavBar from '../../components/NavBar';
 import { apiFetch } from '../../lib/api';
 
 export default function Dashboard() {
-
-  const [data,setData] =
+  const [data, setData] =
     useState<any>(null);
 
   useEffect(() => {
-
     apiFetch(
       'https://dealer-erp-production.up.railway.app/reports/collections-dashboard'
     )
       .then(r => r.json())
       .then(setData)
       .catch(console.error);
-
   }, []);
 
   if (!data)
-    return (
-      <div className="p-10">
-        Loading...
-      </div>
-    );
+    return <div className="p-10">Loading...</div>;
 
   return (
     <>
@@ -37,7 +31,7 @@ export default function Dashboard() {
           Management Dashboard
         </h1>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
 
           <div className="bg-white p-6 rounded shadow">
             <div>Revenue</div>
@@ -46,21 +40,21 @@ export default function Dashboard() {
             </div>
           </div>
 
-          <div className="bg-white p-6 rounded shadow">
+          <div className="bg-green-50 p-6 rounded shadow">
             <div>Paid</div>
-            <div className="text-2xl font-bold text-green-600">
+            <div className="text-2xl font-bold text-green-700">
               RM {data.paid}
             </div>
           </div>
 
-          <div className="bg-white p-6 rounded shadow">
+          <div className="bg-red-50 p-6 rounded shadow">
             <div>Outstanding</div>
-            <div className="text-2xl font-bold text-red-600">
+            <div className="text-2xl font-bold text-red-700">
               RM {data.outstanding}
             </div>
           </div>
 
-          <div className="bg-white p-6 rounded shadow">
+          <div className="bg-blue-50 p-6 rounded shadow">
             <div>Collection %</div>
             <div className="text-2xl font-bold">
               {data.collectionRate}%
@@ -80,6 +74,42 @@ export default function Dashboard() {
               {data.receiptCount}
             </div>
           </div>
+
+        </div>
+
+        <h2 className="text-2xl font-bold mb-4">
+          Quick Access
+        </h2>
+
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+
+          <Link
+            href="/reports"
+            className="bg-white p-6 rounded shadow hover:shadow-lg"
+          >
+            Executive Reports
+          </Link>
+
+          <Link
+            href="/collections"
+            className="bg-white p-6 rounded shadow hover:shadow-lg"
+          >
+            Collections
+          </Link>
+
+          <Link
+            href="/vehicle-360"
+            className="bg-white p-6 rounded shadow hover:shadow-lg"
+          >
+            Vehicle 360
+          </Link>
+
+          <Link
+            href="/customer-360"
+            className="bg-white p-6 rounded shadow hover:shadow-lg"
+          >
+            Customer 360
+          </Link>
 
         </div>
 
