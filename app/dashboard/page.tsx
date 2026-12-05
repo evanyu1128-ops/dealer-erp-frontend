@@ -135,9 +135,10 @@ export default function Dashboard() {
             </h2>
 
             {topVehicles.map((v, idx) => (
-              <div
+              <Link
                 key={idx}
-                className="border-b py-2"
+                href={`/vehicles/${v.id}`}
+                className="border-b py-2 block hover:bg-slate-50"
               >
                 <div className="font-bold">
                   #{idx + 1} {v.stock_no}
@@ -150,7 +151,7 @@ export default function Dashboard() {
                 <div className="text-green-600">
                   RM {v.profit}
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
 
