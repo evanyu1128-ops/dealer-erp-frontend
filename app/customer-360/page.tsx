@@ -132,7 +132,82 @@ export default function Customer360() {
               {data.collection_rate}%
             </div>
 
-          </div>
+          
+
+<div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+
+<div>
+<h3 className="font-bold text-lg mb-2">
+Recent Quotations
+</h3>
+
+{data.recent_quotations?.map((q:any)=>(
+<div key={q.id}>
+<a
+className="text-blue-600 underline"
+href={`/quotations/${q.id}`}
+>
+{q.no}
+</a>
+</div>
+))}
+</div>
+
+<div>
+<h3 className="font-bold text-lg mb-2">
+Recent Bookings
+</h3>
+
+{data.recent_bookings?.map((b:any)=>(
+<div key={b.id}>
+<a
+className="text-blue-600 underline"
+href={`/bookings/${b.id}`}
+>
+{b.no}
+</a>
+</div>
+))}
+</div>
+
+<div>
+<h3 className="font-bold text-lg mb-2">
+Recent Sales Orders
+</h3>
+
+{data.recent_sales_orders?.map((s:any)=>(
+<div key={s.id}>
+<a
+className="text-blue-600 underline"
+href={`/sales-orders/${s.id}`}
+>
+{s.no}
+</a>
+</div>
+))}
+</div>
+
+<div>
+<h3 className="font-bold text-lg mb-2">
+Recent Invoices
+</h3>
+
+{data.recent_invoices?.map((i:any)=>(
+<div key={i.id}>
+<a
+className="text-blue-600 underline"
+href={`/invoices/${i.id}`}
+>
+{i.no}
+</a>
+</div>
+))}
+</div>
+
+</div>
+
+
+</div>
 
         )}
 
