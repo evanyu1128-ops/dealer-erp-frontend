@@ -104,9 +104,10 @@ export default function Dashboard() {
 
           {topCustomers.map((c, idx) => (
 
-            <div
+            <Link
               key={idx}
-              className="p-4 border-b"
+              href={`/customers/${c.id}`}
+              className="p-4 border-b block hover:bg-slate-50"
             >
 
               <div className="font-bold">
@@ -121,7 +122,7 @@ export default function Dashboard() {
                 Revenue: RM {c.revenue}
               </div>
 
-            </div>
+            </Link>
 
           ))}
 
