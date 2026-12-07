@@ -10,16 +10,11 @@ export default function InsurancePage() {
 
   useEffect(()=>{
 
-    const stored =
-      localStorage.getItem(
-        'insurance-records'
-      );
-
-    if(stored){
-      setRecords(
-        JSON.parse(stored)
-      );
-    }
+    fetch(
+      'https://dealer-erp-production.up.railway.app/compliance/insurance'
+    )
+    .then(r=>r.json())
+    .then(setRecords);
 
   },[]);
 
@@ -49,65 +44,48 @@ export default function InsurancePage() {
           <table className="min-w-full">
 
             <thead>
-
               <tr>
-
-                <th className="text-left p-2">
-                  Vehicle
-                </th>
-
                 <th className="text-left p-2">
                   Provider
                 </th>
 
                 <th className="text-left p-2">
-                  Policy No
-                </th>
-
-                <th className="text-left p-2">
-                  Expiry
+                  Reference
                 </th>
 
                 <th className="text-left p-2">
                   Status
                 </th>
-
               </tr>
-
             </thead>
 
             <tbody>
 
-              {records.length === 0 ? (
+              {records.length===0 ? (
 
                 <tr>
-                  <td className="p-2">
-                    No records
+                  <td
+                    colSpan={3}
+                    className="p-2"
+                  >
+                    No Records
                   </td>
                 </tr>
 
-              ) : records.map((r,i)=>(
+              ) : records.map((r:any)=>(
 
-                <tr key={i}>
-
-                  <td className="p-2">
-                    {r.vehicle}
-                  </td>
+                <tr key={r.id}>
 
                   <td className="p-2">
                     {r.provider}
                   </td>
 
                   <td className="p-2">
-                    {r.policyNo}
+                    {r.reference_no}
                   </td>
 
                   <td className="p-2">
-                    {r.expiry}
-                  </td>
-
-                  <td className="p-2">
-                    ACTIVE
+                    {r.status}
                   </td>
 
                 </tr>
