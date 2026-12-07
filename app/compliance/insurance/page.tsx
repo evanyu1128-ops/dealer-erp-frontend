@@ -9,9 +9,20 @@ export default function InsurancePage() {
 
       <main className="p-10">
 
-        <h1 className="text-4xl font-bold mb-6">
+        <div className="flex justify-between items-center mb-6">
+
+<h1 className="text-4xl font-bold">
           Insurance Registry
         </h1>
+
+        <a
+          href="/compliance/insurance/new"
+          className="bg-green-600 text-white px-4 py-2 rounded"
+        >
+          + New Insurance
+        </a>
+
+        </div>
 
         <div className="bg-white rounded shadow p-6">
 
