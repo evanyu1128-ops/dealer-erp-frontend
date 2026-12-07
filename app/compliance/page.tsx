@@ -1,55 +1,9 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import NavBar from '../../components/NavBar';
 
 export default function ComplianceDashboard() {
-
-  const [insurance,setInsurance] =
-    useState<any[]>([]);
-
-  useEffect(() => {
-    fetch(
-      'http://localhost:3002/compliance/insurance'
-    )
-      .then(r => r.json())
-      .then(setInsurance);
-  }, []);
-
-  const total =
-    insurance.length;
-
-  const expiring30 =
-    insurance.filter((r:any) => {
-
-      const days =
-        Math.ceil(
-          (
-            new Date(r.expiry_date).getTime() -
-            Date.now()
-          ) /
-          86400000
-        );
-
-      return days <= 30;
-
-    }).length;
-
-  const expiring90 =
-    insurance.filter((r:any) => {
-
-      const days =
-        Math.ceil(
-          (
-            new Date(r.expiry_date).getTime() -
-            Date.now()
-          ) /
-          86400000
-        );
-
-      return days <= 90;
-
-    }).length;
 
   return (
     <>
@@ -58,51 +12,50 @@ export default function ComplianceDashboard() {
       <main className="p-10">
 
         <h1 className="text-4xl font-bold mb-8">
-          Compliance Dashboard
+          Compliance Centre
         </h1>
 
-        <div className="grid grid-cols-4 gap-4">
+        <div className="grid grid-cols-3 gap-6">
 
-          <div className="bg-white shadow rounded p-6">
-            <div className="text-sm text-gray-500">
-              Total Insurance
+          <Link
+            href="/compliance/insurance"
+            className="bg-white shadow rounded p-6 hover:bg-zinc-50"
+          >
+            <div className="text-2xl font-bold">
+              Insurance
             </div>
-            <div className="text-4xl font-bold">
-              {total}
+            <div className="text-gray-500 mt-2">
+              Insurance Registry
             </div>
-          </div>
+          </Link>
 
-          <div className="bg-green-100 shadow rounded p-6">
-            <div className="text-sm">
-              Active
+          <Link
+            href="/compliance/road-tax"
+            className="bg-white shadow rounded p-6 hover:bg-zinc-50"
+          >
+            <div className="text-2xl font-bold">
+              Road Tax
             </div>
-            <div className="text-4xl font-bold">
-              {total - expiring90}
+            <div className="text-gray-500 mt-2">
+              JPJ Road Tax Registry
             </div>
-          </div>
+          </Link>
 
-          <div className="bg-yellow-100 shadow rounded p-6">
-            <div className="text-sm">
-              Expiring ≤ 90 Days
+          <Link
+            href="/compliance/puspakom"
+            className="bg-white shadow rounded p-6 hover:bg-zinc-50"
+          >
+            <div className="text-2xl font-bold">
+              PUSPAKOM
             </div>
-            <div className="text-4xl font-bold">
-              {expiring90}
+            <div className="text-gray-500 mt-2">
+              Inspection Registry
             </div>
-          </div>
-
-          <div className="bg-red-100 shadow rounded p-6">
-            <div className="text-sm">
-              Expiring ≤ 30 Days
-            </div>
-            <div className="text-4xl font-bold">
-              {expiring30}
-            </div>
-          </div>
+          </Link>
 
         </div>
 
       </main>
-
     </>
   );
 }
