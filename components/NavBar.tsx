@@ -26,6 +26,10 @@ export default function NavBar() {
         <Link href="/invoice-aging">Invoice Aging</Link>
         <Link href="/reports">Reports</Link>
 
+        <Link href="/compliance">
+          Compliance
+        </Link>
+
         <Link
           href="/audit-logs"
           className="font-semibold text-yellow-300"
