@@ -17,18 +17,28 @@ export default function NewInsurancePage() {
   const [expiry,setExpiry] =
     useState('');
 
-  function save() {
+  async function save() {
 
-    console.log({
-      vehicle,
-      provider,
-      policyNo,
-      expiry,
-    });
-
-    alert(
-      'Insurance record saved (foundation)'
+    await fetch(
+      'http://localhost:3002/compliance/insurance',
+      {
+        method:'POST',
+        headers:{
+          'Content-Type':'application/json',
+        },
+        body:JSON.stringify({
+          vehicle_id:
+            '0ed6e6ac-be9c-4fe3-92bd-c843a3565ae4',
+          provider,
+          policyNo,
+          expiry,
+        }),
+      }
     );
+
+    window.location.href =
+      '/compliance/insurance';
+
   }
 
   return (
