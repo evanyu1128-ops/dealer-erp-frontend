@@ -246,6 +246,13 @@ export default function Dashboard() {
             Customer 360
           </Link>
 
+          <Link
+            href="/import-centre"
+            className="bg-white p-6 rounded shadow hover:shadow-lg"
+          >
+            Import Centre
+          </Link>
+
         </div>
 
       </main>
