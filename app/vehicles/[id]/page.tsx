@@ -10,10 +10,16 @@ function VehicleDetails() {
 
   const params = useParams();
 
-  const [data,setData] =
-    useState<any>(null);
+  
+const [data,setData] =
 
-  useEffect(() => {
+ useState<any>(null);
+
+ const [complianceData,setComplianceData] =
+
+ useState<any[]>([]);
+
+useEffect(() => {
 
     const token =
       localStorage.getItem('token');

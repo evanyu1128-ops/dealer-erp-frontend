@@ -88,33 +88,45 @@ export default function AlertsPage() {
  
 <div className="grid grid-cols-4 gap-4 mb-8">
 
- <div className="bg-red-100 rounded p-4">
+ <a
+ href="/compliance/alerts"
+ className="bg-red-100 rounded p-4 block hover:shadow-lg"
+>
   <div>Expired</div>
   <div className="text-3xl font-bold">
    {expiredCount}
   </div>
- </div>
+ </a>
 
- <div className="bg-orange-100 rounded p-4">
+ <a
+ href="/compliance/alerts"
+ className="bg-orange-100 rounded p-4 block hover:shadow-lg"
+>
   <div>≤ 30 Days</div>
   <div className="text-3xl font-bold">
    {redCount}
   </div>
- </div>
+ </a>
 
- <div className="bg-yellow-100 rounded p-4">
+ <a
+ href="/compliance/alerts"
+ className="bg-yellow-100 rounded p-4 block hover:shadow-lg"
+>
   <div>≤ 90 Days</div>
   <div className="text-3xl font-bold">
    {amberCount}
   </div>
- </div>
+ </a>
 
- <div className="bg-green-100 rounded p-4">
+ <a
+ href="/compliance/alerts"
+ className="bg-green-100 rounded p-4 block hover:shadow-lg"
+>
   <div>Active</div>
   <div className="text-3xl font-bold">
    {activeCount}
   </div>
- </div>
+ </a>
 
 </div>
 
@@ -140,7 +152,18 @@ export default function AlertsPage() {
   );
 
  return (
- <tr key={r.reference_no}>
+ <tr
+ key={r.reference_no}
+ className={
+  days < 0
+   ? 'bg-red-100'
+   : days <= 30
+   ? 'bg-orange-50'
+   : days <= 90
+   ? 'bg-yellow-50'
+   : ''
+ }
+>
  <td>{r.compliance_type}</td>
  <td>{r.provider}</td>
  <td>{r.reference_no}</td>
