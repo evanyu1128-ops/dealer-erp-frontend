@@ -12,6 +12,7 @@ export default function Dashboard() {
   const [topSources, setTopSources] = useState<any[]>([]);
   const [customerCount, setCustomerCount] = useState(0);
   const [vehicleCount, setVehicleCount] = useState(0);
+ const [complianceAlerts, setComplianceAlerts] = useState(0);
 
   useEffect(() => {
     apiFetch(
