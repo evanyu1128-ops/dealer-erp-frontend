@@ -24,6 +24,14 @@ export default function ImportCentre() {
               Upload CSV file containing customers.
             </p>
 
+            <a
+              href="/import-templates/customer-template.csv"
+              download
+              className="text-blue-600 underline block mb-4"
+            >
+              Download Customer Template
+            </a>
+
             <input
               type="file"
               accept=".csv,.xlsx"
@@ -39,6 +47,14 @@ export default function ImportCentre() {
             <p className="mb-4">
               Upload CSV file containing vehicles.
             </p>
+
+            <a
+              href="/import-templates/vehicle-template.csv"
+              download
+              className="text-blue-600 underline block mb-4"
+            >
+              Download Vehicle Template
+            </a>
 
             <input
               type="file"
