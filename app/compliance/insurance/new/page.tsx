@@ -5,21 +5,13 @@ import NavBar from '../../../../components/NavBar';
 
 export default function NewInsurancePage() {
 
-  const [vehicle,setVehicle] =
-    useState('');
-
-  const [provider,setProvider] =
-    useState('');
-
-  const [policyNo,setPolicyNo] =
-    useState('');
-
-  const [expiry,setExpiry] =
-    useState('');
+  const [provider,setProvider] = useState('');
+  const [policyNo,setPolicyNo] = useState('');
+  const [expiry,setExpiry] = useState('');
 
   async function save() {
 
-    await fetch(
+    const res = await fetch(
       'http://localhost:3002/compliance/insurance',
       {
         method:'POST',
@@ -36,9 +28,12 @@ export default function NewInsurancePage() {
       }
     );
 
+    console.log(
+      await res.json()
+    );
+
     window.location.href =
       '/compliance/insurance';
-
   }
 
   return (
@@ -52,15 +47,6 @@ export default function NewInsurancePage() {
         </h1>
 
         <div className="space-y-4 max-w-xl">
-
-          <input
-            className="border p-2 w-full"
-            placeholder="Vehicle Stock No"
-            value={vehicle}
-            onChange={(e)=>
-              setVehicle(e.target.value)
-            }
-          />
 
           <input
             className="border p-2 w-full"
@@ -99,6 +85,7 @@ export default function NewInsurancePage() {
         </div>
 
       </main>
+
     </>
   );
 }
