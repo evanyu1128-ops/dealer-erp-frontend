@@ -6,6 +6,8 @@ import NavBar from '../../components/NavBar';
 
 export default function ImportCentre() {
   const [rows, setRows] = useState<any[]>([]);
+  const [validRows, setValidRows] = useState(0);
+  const [invalidRows, setInvalidRows] = useState(0);
   const [errors, setErrors] = useState<string[]>([]);
 
   const previewFile = (
@@ -23,42 +25,58 @@ export default function ImportCentre() {
 
         setRows(data);
 
-        if (data.length > 0) {
+        const errs:string[] = [];
 
-          const headers =
-            Object.keys(data[0]);
+        data.forEach((row:any,index:number)=>{
 
-          const requiredCustomer = [
-            'customer_code',
-            'name'
-          ];
+          if('customer_code' in row){
 
-          const requiredVehicle = [
-            'stock_no',
-            'status'
-          ];
+            if(!row.customer_code)
+              errs.push(`Row ${index+2}: Missing customer_code`);
 
-          const errs:string[] = [];
+            if(!row.name)
+              errs.push(`Row ${index+2}: Missing name`);
 
-          const customerMatch =
-            requiredCustomer.every(
-              h => headers.includes(h)
-            );
-
-          const vehicleMatch =
-            requiredVehicle.every(
-              h => headers.includes(h)
-            );
-
-          if (!customerMatch && !vehicleMatch) {
-            errs.push(
-              'Invalid template headers'
-            );
+            if(
+              row.email &&
+              !String(row.email).includes('@')
+            ){
+              errs.push(`Row ${index+2}: Invalid email`);
+            }
           }
 
-          setErrors(errs);
-        }
+          if('stock_no' in row){
 
+            if(!row.stock_no)
+              errs.push(`Row ${index+2}: Missing stock_no`);
+
+            if(!row.status)
+              errs.push(`Row ${index+2}: Missing status`);
+
+            if(
+              row.year &&
+              isNaN(Number(row.year))
+            ){
+              errs.push(`Row ${index+2}: Invalid year`);
+            }
+          }
+
+        });
+
+        setErrors(errs);
+
+        if(errs.length===0){
+          setValidRows(data.length);
+          setInvalidRows(0);
+        } else {
+          setValidRows(
+            Math.max(
+              0,
+              data.length - errs.length
+            )
+          );
+          setInvalidRows(errs.length);
+        }
       },
     });
   };
@@ -92,7 +110,7 @@ export default function ImportCentre() {
             <input
               type="file"
               accept=".csv"
-              onChange={(e) =>
+              onChange={(e)=>
                 previewFile(
                   e.target.files?.[0]
                 )
@@ -119,7 +137,7 @@ export default function ImportCentre() {
             <input
               type="file"
               accept=".csv"
-              onChange={(e) =>
+              onChange={(e)=>
                 previewFile(
                   e.target.files?.[0]
                 )
@@ -130,6 +148,35 @@ export default function ImportCentre() {
           </div>
 
         </div>
+
+        {rows.length > 0 && (
+
+          <div className="mt-6 grid md:grid-cols-3 gap-4">
+
+            <div className="bg-green-50 p-4 rounded shadow">
+              <div>Valid Rows</div>
+              <div className="text-2xl font-bold">
+                {validRows}
+              </div>
+            </div>
+
+            <div className="bg-red-50 p-4 rounded shadow">
+              <div>Invalid Rows</div>
+              <div className="text-2xl font-bold">
+                {invalidRows}
+              </div>
+            </div>
+
+            <div className="bg-blue-50 p-4 rounded shadow">
+              <div>Total Rows</div>
+              <div className="text-2xl font-bold">
+                {rows.length}
+              </div>
+            </div>
+
+          </div>
+
+        )}
 
         {errors.length > 0 && (
 
@@ -163,7 +210,7 @@ export default function ImportCentre() {
 
                 <thead>
                   <tr>
-                    {Object.keys(rows[0]).map(k => (
+                    {Object.keys(rows[0]).map(k=>(
                       <th
                         key={k}
                         className="border p-2 bg-slate-100"
@@ -176,22 +223,18 @@ export default function ImportCentre() {
 
                 <tbody>
 
-                  {rows.slice(0,10).map(
-                    (row,i) => (
-                      <tr key={i}>
-                        {Object.values(row).map(
-                          (v:any,j:number) => (
-                            <td
-                              key={j}
-                              className="border p-2"
-                            >
-                              {String(v)}
-                            </td>
-                          )
-                        )}
-                      </tr>
-                    )
-                  )}
+                  {rows.slice(0,10).map((row,i)=>(
+                    <tr key={i}>
+                      {Object.values(row).map((v:any,j:number)=>(
+                        <td
+                          key={j}
+                          className="border p-2"
+                        >
+                          {String(v)}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
 
                 </tbody>
 
