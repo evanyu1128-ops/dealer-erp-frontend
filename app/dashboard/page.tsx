@@ -11,6 +11,7 @@ export default function Dashboard() {
  const [topCustomers,setTopCustomers] = useState<any[]>([]);
  const [topVehicles,setTopVehicles] = useState<any[]>([]);
  const [topSources,setTopSources] = useState<any[]>([]);
+ const [complianceCount,setComplianceCount] = useState(0);
 
  useEffect(() => {
 
@@ -37,6 +38,10 @@ export default function Dashboard() {
   )
    .then(r => r.json())
    .then(r => setTopSources(r.slice(0,5)));
+
+  fetch('http://localhost:3002/compliance/alerts')
+   .then(r=>r.json())
+   .then(r=>setComplianceCount(r.length));
 
  }, []);
 
@@ -94,6 +99,14 @@ export default function Dashboard() {
      <div>Receipts</div>
      <div className="text-2xl font-bold">
       {data.receiptCount}
+     </div>
+    </div>
+
+   
+    <div className="bg-orange-50 p-6 rounded shadow">
+     <div>Compliance Alerts</div>
+     <div className="text-2xl font-bold text-orange-600">
+      {complianceCount}
      </div>
     </div>
 
