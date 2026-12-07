@@ -10,6 +10,8 @@ export default function Dashboard() {
   const [topCustomers, setTopCustomers] = useState<any[]>([]);
   const [topVehicles, setTopVehicles] = useState<any[]>([]);
   const [topSources, setTopSources] = useState<any[]>([]);
+  const [customerCount, setCustomerCount] = useState(0);
+  const [vehicleCount, setVehicleCount] = useState(0);
 
   useEffect(() => {
     apiFetch(
@@ -35,6 +37,19 @@ export default function Dashboard() {
     )
       .then(r => r.json())
       .then(r => setTopSources(r.slice(0, 5)));
+
+    apiFetch(
+      'https://dealer-erp-production.up.railway.app/customers'
+    )
+      .then(r => r.json())
+      .then(r => setCustomerCount(r.length));
+
+    apiFetch(
+      'https://dealer-erp-production.up.railway.app/vehicles'
+    )
+      .then(r => r.json())
+      .then(r => setVehicleCount(r.length));
+
   }, []);
 
   if (!data)
@@ -91,6 +106,20 @@ export default function Dashboard() {
             <div>Receipts</div>
             <div className="text-2xl font-bold">
               {data.receiptCount}
+            </div>
+          </div>
+
+          <div className="bg-white p-6 rounded shadow">
+            <div>Customers</div>
+            <div className="text-2xl font-bold">
+              {customerCount}
+            </div>
+          </div>
+
+          <div className="bg-white p-6 rounded shadow">
+            <div>Vehicles</div>
+            <div className="text-2xl font-bold">
+              {vehicleCount}
             </div>
           </div>
 
