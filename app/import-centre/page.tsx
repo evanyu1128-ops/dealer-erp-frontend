@@ -10,6 +10,7 @@ export default function ImportCentre() {
   const [invalidRows, setInvalidRows] = useState(0);
   const [errors, setErrors] = useState<string[]>([]);
   const [duplicates, setDuplicates] = useState<string[]>([]);
+  const [imported, setImported] = useState(false);
 
   const previewFile = (
     file: File | undefined
@@ -116,6 +117,25 @@ export default function ImportCentre() {
 
   };
 
+  const runImport = () => {
+
+    if (
+      errors.length > 0 ||
+      duplicates.length > 0
+    ) {
+      alert(
+        'Cannot import. Fix validation errors first.'
+      );
+      return;
+    }
+
+    setImported(true);
+
+    alert(
+      `Import Queued: ${rows.length} rows`
+    );
+  };
+
   const readyToImport =
     rows.length > 0 &&
     errors.length === 0 &&
@@ -185,6 +205,46 @@ export default function ImportCentre() {
           </div>
 
         </div>
+
+        {rows.length > 0 && (
+
+          <div className="mt-6">
+
+            <button
+              disabled={!readyToImport}
+              onClick={runImport}
+              className={`px-6 py-3 rounded text-white font-bold ${
+                readyToImport
+                  ? 'bg-green-600'
+                  : 'bg-gray-400'
+              }`}
+            >
+              Import Rows
+            </button>
+
+          </div>
+
+        )}
+
+        {imported && (
+
+          <div className="mt-6 bg-green-50 border border-green-300 rounded p-4">
+
+            <div className="font-bold text-green-700">
+              Import Batch Created
+            </div>
+
+            <div>
+              Rows queued: {rows.length}
+            </div>
+
+            <div>
+              Status: READY FOR BACKEND IMPORT
+            </div>
+
+          </div>
+
+        )}
 
         {rows.length > 0 && (
 
