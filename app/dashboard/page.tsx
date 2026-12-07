@@ -247,6 +247,13 @@ export default function Dashboard() {
           </Link>
 
           <Link
+            href="/compliance"
+            className="bg-white p-6 rounded shadow hover:shadow-lg"
+          >
+            Compliance
+          </Link>
+
+          <Link
             href="/import-centre"
             className="bg-white p-6 rounded shadow hover:shadow-lg"
           >
