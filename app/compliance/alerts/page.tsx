@@ -8,6 +8,56 @@ export default function AlertsPage() {
  const [rows,setRows] =
   useState<any[]>([]);
 
+ const expiredCount =
+  rows.filter((r:any)=>
+   new Date(r.expiry_date) < new Date()
+  ).length;
+
+ const redCount =
+  rows.filter((r:any)=>{
+
+   const days =
+    Math.ceil(
+     (
+      new Date(r.expiry_date).getTime() -
+      Date.now()
+     )/86400000
+    );
+
+   return days >= 0 && days <= 30;
+
+  }).length;
+
+ const amberCount =
+  rows.filter((r:any)=>{
+
+   const days =
+    Math.ceil(
+     (
+      new Date(r.expiry_date).getTime() -
+      Date.now()
+     )/86400000
+    );
+
+   return days > 30 && days <= 90;
+
+  }).length;
+
+ const activeCount =
+  rows.filter((r:any)=>{
+
+   const days =
+    Math.ceil(
+     (
+      new Date(r.expiry_date).getTime() -
+      Date.now()
+     )/86400000
+    );
+
+   return days > 90;
+
+  }).length;
+
  useEffect(() => {
   fetch(
    'http://localhost:3002/compliance/alerts'
@@ -35,7 +85,41 @@ export default function AlertsPage() {
  Compliance Alerts
  </h1>
 
- <table className="min-w-full">
+ 
+<div className="grid grid-cols-4 gap-4 mb-8">
+
+ <div className="bg-red-100 rounded p-4">
+  <div>Expired</div>
+  <div className="text-3xl font-bold">
+   {expiredCount}
+  </div>
+ </div>
+
+ <div className="bg-orange-100 rounded p-4">
+  <div>≤ 30 Days</div>
+  <div className="text-3xl font-bold">
+   {redCount}
+  </div>
+ </div>
+
+ <div className="bg-yellow-100 rounded p-4">
+  <div>≤ 90 Days</div>
+  <div className="text-3xl font-bold">
+   {amberCount}
+  </div>
+ </div>
+
+ <div className="bg-green-100 rounded p-4">
+  <div>Active</div>
+  <div className="text-3xl font-bold">
+   {activeCount}
+  </div>
+ </div>
+
+</div>
+
+<table className="min-w-full">
+
 
  <thead>
  <tr>
