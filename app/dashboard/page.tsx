@@ -253,6 +253,13 @@ export default function Dashboard() {
             Import Centre
           </Link>
 
+          <Link
+            href="/import-history"
+            className="bg-white p-6 rounded shadow hover:shadow-lg"
+          >
+            Import History
+          </Link>
+
         </div>
 
       </main>
