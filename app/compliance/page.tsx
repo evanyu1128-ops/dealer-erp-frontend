@@ -47,17 +47,26 @@ export default function CompliancePage() {
 
         <div className="grid md:grid-cols-3 gap-6">
 
-          <div className="bg-white p-6 rounded shadow">
+          <Link
+            href="/compliance/insurance"
+            className="bg-white p-6 rounded shadow hover:bg-blue-50"
+          >
             Insurance Registry
-          </div>
+          </Link>
 
-          <div className="bg-white p-6 rounded shadow">
+          <Link
+            href="/compliance/road-tax"
+            className="bg-white p-6 rounded shadow hover:bg-blue-50"
+          >
             Road Tax Registry
-          </div>
+          </Link>
 
-          <div className="bg-white p-6 rounded shadow">
+          <Link
+            href="/compliance/puspakom"
+            className="bg-white p-6 rounded shadow hover:bg-blue-50"
+          >
             PUSPAKOM Registry
-          </div>
+          </Link>
 
         </div>
 
