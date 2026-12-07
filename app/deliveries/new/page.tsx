@@ -84,6 +84,9 @@ export default function NewDeliveryPage() {
               salesOrder.vehicle_id,
 
             remarks,
+
+ sales_person:
+ salesPerson,
           }),
         },
       );
