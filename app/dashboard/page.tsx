@@ -123,6 +123,13 @@ export default function Dashboard() {
             </div>
           </div>
 
+          <div className="bg-white p-6 rounded shadow border-l-4 border-orange-500">
+            <div>Compliance Alerts</div>
+            <div className="text-2xl font-bold text-orange-600">
+              0
+            </div>
+          </div>
+
         </div>
 
         <h2 className="text-2xl font-bold mb-4">
