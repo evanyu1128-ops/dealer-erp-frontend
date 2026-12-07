@@ -8,15 +8,43 @@ export default function InsurancePage() {
   const [records,setRecords] =
     useState<any[]>([]);
 
-  useEffect(()=>{
-
+  useEffect(() => {
     fetch(
       'http://localhost:3002/compliance/insurance'
     )
-    .then(r=>r.json())
-    .then(setRecords);
+      .then(r => r.json())
+      .then(setRecords);
+  }, []);
 
-  },[]);
+  function daysRemaining(
+    expiryDate:string,
+  ) {
+    const expiry =
+      new Date(expiryDate);
+
+    const today =
+      new Date();
+
+    return Math.ceil(
+      (
+        expiry.getTime() -
+        today.getTime()
+      ) /
+      (1000 * 60 * 60 * 24)
+    );
+  }
+
+  function badgeColour(
+    days:number,
+  ) {
+    if (days <= 30)
+      return 'bg-red-100 text-red-700';
+
+    if (days <= 90)
+      return 'bg-yellow-100 text-yellow-700';
+
+    return 'bg-green-100 text-green-700';
+  }
 
   return (
     <>
@@ -44,6 +72,7 @@ export default function InsurancePage() {
           <table className="min-w-full">
 
             <thead>
+
               <tr>
                 <th className="text-left p-2">
                   Provider
@@ -54,43 +83,82 @@ export default function InsurancePage() {
                 </th>
 
                 <th className="text-left p-2">
+                  Expiry Date
+                </th>
+
+                <th className="text-left p-2">
+                  Days Left
+                </th>
+
+                <th className="text-left p-2">
                   Status
                 </th>
               </tr>
+
             </thead>
 
             <tbody>
 
-              {records.length===0 ? (
+              {records.length === 0 ? (
 
                 <tr>
                   <td
-                    colSpan={3}
+                    colSpan={5}
                     className="p-2"
                   >
                     No Records
                   </td>
                 </tr>
 
-              ) : records.map((r:any)=>(
+              ) : records.map((r:any) => {
 
-                <tr key={r.id}>
+                const days =
+                  daysRemaining(
+                    r.expiry_date
+                  );
 
-                  <td className="p-2">
-                    {r.provider}
-                  </td>
+                return (
 
-                  <td className="p-2">
-                    {r.reference_no}
-                  </td>
+                  <tr
+                    key={r.id}
+                    className="border-t"
+                  >
 
-                  <td className="p-2">
-                    {r.status}
-                  </td>
+                    <td className="p-2">
+                      {r.provider}
+                    </td>
 
-                </tr>
+                    <td className="p-2">
+                      {r.reference_no}
+                    </td>
 
-              ))}
+                    <td className="p-2">
+                      {
+                        new Date(
+                          r.expiry_date
+                        ).toLocaleDateString()
+                      }
+                    </td>
+
+                    <td className="p-2">
+                      <span
+                        className={
+                          `px-2 py-1 rounded ${badgeColour(days)}`
+                        }
+                      >
+                        {days}
+                      </span>
+                    </td>
+
+                    <td className="p-2">
+                      {r.status}
+                    </td>
+
+                  </tr>
+
+                );
+
+              })}
 
             </tbody>
 
@@ -99,6 +167,7 @@ export default function InsurancePage() {
         </div>
 
       </main>
+
     </>
   );
 }
