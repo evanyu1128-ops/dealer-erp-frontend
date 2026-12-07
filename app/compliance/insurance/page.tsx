@@ -11,7 +11,7 @@ export default function InsurancePage() {
   useEffect(()=>{
 
     fetch(
-      'https://dealer-erp-production.up.railway.app/compliance/insurance'
+      'http://localhost:3002/compliance/insurance'
     )
     .then(r=>r.json())
     .then(setRecords);
