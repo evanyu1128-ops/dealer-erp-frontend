@@ -15,7 +15,7 @@ export default function ImportCentre() {
     Papa.parse(file, {
       header: true,
       skipEmptyLines: true,
-      complete: (results) => {
+      complete: (results: Papa.ParseResult<any>) => {
         setRows(results.data as any[]);
       },
     });
