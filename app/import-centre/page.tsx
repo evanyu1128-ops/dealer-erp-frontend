@@ -9,6 +9,7 @@ export default function ImportCentre() {
   const [validRows, setValidRows] = useState(0);
   const [invalidRows, setInvalidRows] = useState(0);
   const [errors, setErrors] = useState<string[]>([]);
+  const [duplicates, setDuplicates] = useState<string[]>([]);
 
   const previewFile = (
     file: File | undefined
@@ -62,6 +63,31 @@ export default function ImportCentre() {
           }
 
         });
+
+        const dups:string[] = [];
+
+        const seen = new Set();
+
+        data.forEach((row:any,index:number)=>{
+
+          const key =
+            row.customer_code ||
+            row.stock_no;
+
+          if(key){
+
+            if(seen.has(key)){
+              dups.push(
+                `Row ${index+2}: Duplicate ${key}`
+              );
+            }
+
+            seen.add(key);
+          }
+
+        });
+
+        setDuplicates(dups);
 
         setErrors(errs);
 
@@ -177,6 +203,26 @@ export default function ImportCentre() {
           </div>
 
         )}
+
+        
+        {duplicates.length > 0 && (
+
+          <div className="mt-6 bg-orange-50 border border-orange-300 rounded p-4">
+
+            <h2 className="font-bold text-orange-700 mb-2">
+              Duplicate Detection
+            </h2>
+
+            {duplicates.map((d,i)=>(
+              <div key={i}>
+                • {d}
+              </div>
+            ))}
+
+          </div>
+
+        )}
+
 
         {errors.length > 0 && (
 
