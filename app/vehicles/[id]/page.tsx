@@ -212,7 +212,56 @@ data.delivery_no
         </div>
 
 
-        <div className="bg-white p-6 rounded shadow">
+        
+ <div className="bg-white p-6 rounded shadow mb-6">
+
+ <h2 className="text-xl font-bold mb-4">
+ Compliance
+ </h2>
+
+ <table className="w-full">
+
+ <thead>
+ <tr>
+ <th className="text-left">Type</th>
+ <th className="text-left">Reference</th>
+ <th className="text-left">Status</th>
+ </tr>
+ </thead>
+
+ <tbody>
+
+ {complianceData.map((c:any,idx:number)=>(
+
+ <tr
+  key={idx}
+  className="border-t"
+ >
+
+ <td>
+ {c.compliance_type}
+ </td>
+
+ <td>
+ {c.reference_no}
+ </td>
+
+ <td>
+ {c.status}
+ </td>
+
+ </tr>
+
+ ))}
+
+ </tbody>
+
+ </table>
+
+ </div>
+
+
+ <div className="bg-white p-6 rounded shadow">
 
           <h2 className="text-xl font-bold mb-4">
             Vehicle Journey
