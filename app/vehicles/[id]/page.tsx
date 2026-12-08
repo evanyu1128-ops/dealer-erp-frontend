@@ -232,6 +232,7 @@ data.delivery_no
  <th className="text-left">Type</th>
  <th className="text-left">Reference</th>
  <th className="text-left">Status</th>
+ <th className="text-left">Expiry</th>
  </tr>
  </thead>
 
