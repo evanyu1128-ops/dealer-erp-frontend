@@ -6,114 +6,156 @@ import NavBar from '../../components/NavBar';
 import { apiFetch } from '../../lib/api';
 
 export default function Dashboard() {
-  const [data, setData] =
-    useState<any>(null);
 
-  useEffect(() => {
-    apiFetch(
-      'https://dealer-erp-production.up.railway.app/reports/collections-dashboard'
-    )
-      .then(r => r.json())
-      .then(setData)
-      .catch(console.error);
-  }, []);
+ const [data,setData] = useState<any>(null);
+ const [topCustomers,setTopCustomers] = useState<any[]>([]);
+ const [topVehicles,setTopVehicles] = useState<any[]>([]);
+ const [topSources,setTopSources] = useState<any[]>([]);
 
-  if (!data)
-    return <div className="p-10">Loading...</div>;
+ useEffect(() => {
 
-  return (
-    <>
-      <NavBar />
+  apiFetch(
+   'https://dealer-erp-production.up.railway.app/reports/collections-dashboard'
+  )
+   .then(r => r.json())
+   .then(setData);
 
-      <main className="p-10 min-h-screen bg-slate-50">
+  apiFetch(
+   'https://dealer-erp-production.up.railway.app/reports/top-customers'
+  )
+   .then(r => r.json())
+   .then(r => setTopCustomers(r.slice(0,5)));
 
-        <h1 className="text-4xl font-bold mb-8">
-          Management Dashboard
-        </h1>
+  apiFetch(
+   'https://dealer-erp-production.up.railway.app/reports/top-vehicles'
+  )
+   .then(r => r.json())
+   .then(r => setTopVehicles(r.slice(0,5)));
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+  apiFetch(
+   'https://dealer-erp-production.up.railway.app/reports/top-sources'
+  )
+   .then(r => r.json())
+   .then(r => setTopSources(r.slice(0,5)));
 
-          <div className="bg-white p-6 rounded shadow">
-            <div>Revenue</div>
-            <div className="text-2xl font-bold">
-              RM {data.revenue}
-            </div>
-          </div>
+ }, []);
 
-          <div className="bg-green-50 p-6 rounded shadow">
-            <div>Paid</div>
-            <div className="text-2xl font-bold text-green-700">
-              RM {data.paid}
-            </div>
-          </div>
+ if (!data)
+  return <div className="p-10">Loading...</div>;
 
-          <div className="bg-red-50 p-6 rounded shadow">
-            <div>Outstanding</div>
-            <div className="text-2xl font-bold text-red-700">
-              RM {data.outstanding}
-            </div>
-          </div>
+ return (
+ <>
+  <NavBar />
 
-          <div className="bg-blue-50 p-6 rounded shadow">
-            <div>Collection %</div>
-            <div className="text-2xl font-bold">
-              {data.collectionRate}%
-            </div>
-          </div>
+  <main className="p-10 min-h-screen bg-slate-50">
 
-          <div className="bg-white p-6 rounded shadow">
-            <div>Invoices</div>
-            <div className="text-2xl font-bold">
-              {data.invoiceCount}
-            </div>
-          </div>
+   <h1 className="text-4xl font-bold mb-8">
+    Executive Dashboard
+   </h1>
 
-          <div className="bg-white p-6 rounded shadow">
-            <div>Receipts</div>
-            <div className="text-2xl font-bold">
-              {data.receiptCount}
-            </div>
-          </div>
+   <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
 
-        </div>
+    <div className="bg-white p-6 rounded shadow">
+     <div>Revenue</div>
+     <div className="text-2xl font-bold">
+      RM {data.revenue}
+     </div>
+    </div>
 
-        <h2 className="text-2xl font-bold mb-4">
-          Quick Access
-        </h2>
+    <div className="bg-green-50 p-6 rounded shadow">
+     <div>Paid</div>
+     <div className="text-2xl font-bold text-green-700">
+      RM {data.paid}
+     </div>
+    </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+    <div className="bg-red-50 p-6 rounded shadow">
+     <div>Outstanding</div>
+     <div className="text-2xl font-bold text-red-700">
+      RM {data.outstanding}
+     </div>
+    </div>
 
-          <Link
-            href="/reports"
-            className="bg-white p-6 rounded shadow hover:shadow-lg"
-          >
-            Executive Reports
-          </Link>
+    <div className="bg-blue-50 p-6 rounded shadow">
+     <div>Collection %</div>
+     <div className="text-2xl font-bold">
+      {data.collectionRate}%
+     </div>
+    </div>
 
-          <Link
-            href="/collections"
-            className="bg-white p-6 rounded shadow hover:shadow-lg"
-          >
-            Collections
-          </Link>
+    <div className="bg-white p-6 rounded shadow">
+     <div>Invoices</div>
+     <div className="text-2xl font-bold">
+      {data.invoiceCount}
+     </div>
+    </div>
 
-          <Link
-            href="/vehicle-360"
-            className="bg-white p-6 rounded shadow hover:shadow-lg"
-          >
-            Vehicle 360
-          </Link>
+    <div className="bg-white p-6 rounded shadow">
+     <div>Receipts</div>
+     <div className="text-2xl font-bold">
+      {data.receiptCount}
+     </div>
+    </div>
 
-          <Link
-            href="/customer-360"
-            className="bg-white p-6 rounded shadow hover:shadow-lg"
-          >
-            Customer 360
-          </Link>
+   </div>
 
-        </div>
+   <h2 className="text-2xl font-bold mb-4">
+    Top 5 Customers
+   </h2>
 
-      </main>
-    </>
-  );
+   <div className="bg-white rounded shadow mb-8">
+    {topCustomers.map((c,idx)=>(
+     <div key={idx} className="p-4 border-b">
+      <div className="font-bold">
+       #{idx+1} {c.customer_code}
+      </div>
+      <div>{c.name}</div>
+      <div className="text-green-600">
+       Revenue: RM {c.revenue}
+      </div>
+     </div>
+    ))}
+   </div>
+
+   <div className="grid md:grid-cols-2 gap-8 mb-8">
+
+    <div className="bg-white rounded shadow p-4">
+     <h2 className="text-2xl font-bold mb-4">
+      Top 5 Vehicles
+     </h2>
+
+     {topVehicles.map((v,idx)=>(
+      <div key={idx} className="border-b py-2">
+       <div className="font-bold">
+        #{idx+1} {v.stock_no}
+       </div>
+       <div>{v.registration_no}</div>
+       <div className="text-green-600">
+        RM {v.profit}
+       </div>
+      </div>
+     ))}
+    </div>
+
+    <div className="bg-white rounded shadow p-4">
+     <h2 className="text-2xl font-bold mb-4">
+      Top Sources
+     </h2>
+
+     {topSources.map((s,idx)=>(
+      <div key={idx} className="border-b py-2">
+       <div className="font-bold">
+        #{idx+1} {s.source}
+       </div>
+       <div>Vehicles: {s.vehicles}</div>
+       <div>RM {s.purchaseCost}</div>
+      </div>
+     ))}
+    </div>
+
+   </div>
+
+  </main>
+ </>
+ );
 }
