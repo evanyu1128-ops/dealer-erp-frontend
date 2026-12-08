@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import NavBar from '../../components/NavBar';
 import { apiFetch } from '../../lib/api';
+import { apiFetchJson } from '../../lib/apiJson';
 
 export default function Customer360() {
   const [customers, setCustomers] = useState<any[]>([]);
@@ -10,20 +11,20 @@ export default function Customer360() {
   const [data, setData] = useState<any>(null);
 
   useEffect(() => {
-    apiFetch(
+    apiFetchJson(
       'https://dealer-erp-production.up.railway.app/customers'
     )
-      .then(r => r.json())
+      
       .then(setCustomers);
   }, []);
 
   useEffect(() => {
     if (!selectedId) return;
 
-    apiFetch(
+    apiFetchJson(
       `https://dealer-erp-production.up.railway.app/reports/customer360/${selectedId}`
     )
-      .then(r => r.json())
+      
       .then(setData);
   }, [selectedId]);
 

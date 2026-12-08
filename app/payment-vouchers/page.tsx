@@ -4,16 +4,17 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import NavBar from '../../components/NavBar';
 import { apiFetch } from '../../lib/api';
+import { apiFetchJson } from '../../lib/apiJson';
 
 export default function PaymentVouchersPage() {
   const [paymentVouchers, setPaymentVouchers] =
     useState<any[]>([]);
 
   useEffect(() => {
-    apiFetch(
+    apiFetchJson(
       'https://dealer-erp-production.up.railway.app/payment-vouchers',
     )
-      .then(r => r.json())
+      
       .then(setPaymentVouchers);
   }, []);
 

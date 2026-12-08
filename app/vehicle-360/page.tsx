@@ -4,16 +4,17 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import NavBar from '../../components/NavBar';
 import { apiFetch } from '../../lib/api';
+import { apiFetchJson } from '../../lib/apiJson';
 
 export default function Vehicle360() {
   const [vehicles, setVehicles] =
     useState<any[]>([]);
 
   useEffect(() => {
-    apiFetch(
+    apiFetchJson(
       'https://dealer-erp-production.up.railway.app/vehicles'
     )
-      .then(r => r.json())
+      
       .then(setVehicles);
   }, []);
 
