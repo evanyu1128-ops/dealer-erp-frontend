@@ -3,16 +3,17 @@
 import { useEffect, useState } from 'react';
 import NavBar from '../../components/NavBar';
 import { apiFetch } from '../../lib/api';
+import { apiFetchJson } from '../../lib/apiJson';
 
 export default function TopVehicles() {
   const [data, setData] =
     useState<any[]>([]);
 
   useEffect(() => {
-    apiFetch(
+    apiFetchJson(
       'https://dealer-erp-production.up.railway.app/reports/top-vehicles'
     )
-      .then(r => r.json())
+      
       .then(setData);
   }, []);
 

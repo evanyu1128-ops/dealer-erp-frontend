@@ -12,8 +12,9 @@ export default function InsurancePage() {
     fetch(
       'http://localhost:3002/compliance/puspakom'
     )
+      
       .then(r => r.json())
-      .then(setRecords);
+ .then(setRecords);
   }, []);
 
   function daysRemaining(

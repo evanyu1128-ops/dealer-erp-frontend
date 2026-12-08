@@ -3,15 +3,16 @@
 import { useEffect, useState } from 'react';
 import NavBar from '../../components/NavBar';
 import { apiFetch } from '../../lib/api';
+import { apiFetchJson } from '../../lib/apiJson';
 
 export default function InvoiceAging() {
   const [data, setData] = useState<any>(null);
 
   useEffect(() => {
-    apiFetch(
+    apiFetchJson(
       'https://dealer-erp-production.up.railway.app/reports/invoice-aging'
     )
-      .then(r => r.json())
+      
       .then(setData);
   }, []);
 

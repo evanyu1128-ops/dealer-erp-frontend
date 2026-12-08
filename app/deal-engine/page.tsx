@@ -3,16 +3,17 @@
 import { useEffect, useState } from 'react';
 import NavBar from '../../components/NavBar';
 import { apiFetch } from '../../lib/api';
+import { apiFetchJson } from '../../lib/apiJson';
 
 export default function DealEngine() {
   const [deals, setDeals] =
     useState<any[]>([]);
 
   useEffect(() => {
-    apiFetch(
+    apiFetchJson(
       'https://dealer-erp-production.up.railway.app/reports/deal-engine'
     )
-      .then(r => r.json())
+      
       .then(setDeals);
   }, []);
 
