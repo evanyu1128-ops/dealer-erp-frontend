@@ -45,11 +45,14 @@ export default function Dashboard() {
       .then(r => r.json())
       .then(r => setCustomerCount(r.length));
 
-    apiFetch(
-      'https://dealer-erp-production.up.railway.app/vehicles'
-    )
-      .then(r => r.json())
-      .then(r => setVehicleCount(r.length));
+    apiFetch('https://dealer-erp-production.up.railway.app/vehicles')
+ .then(r => r.json())
+ .then(r => setVehicleCount(r.length));
+
+ apiFetch('http://localhost:3002/compliance/alerts')
+ .then(r => r.json())
+ .then(r => setComplianceAlerts(r.length))
+ .catch(() => setComplianceAlerts(0));
 
   }, []);
 
