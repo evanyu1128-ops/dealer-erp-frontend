@@ -124,12 +124,12 @@ export default function Dashboard() {
             </div>
           </div>
 
-          <div className="bg-white p-6 rounded shadow border-l-4 border-orange-500">
-            <div>Compliance Alerts</div>
-            <div className="text-2xl font-bold text-orange-600">
-              0
-            </div>
-          </div>
+          <Link href="/compliance/alerts" className="bg-white p-6 rounded shadow border-l-4 border-orange-500 hover:bg-orange-50 block">
+<div>Compliance Alerts</div>
+<div className="text-2xl font-bold text-orange-600">
+{complianceAlerts}
+</div>
+</Link>
 
         </div>
 
@@ -141,10 +141,11 @@ export default function Dashboard() {
 
           {topCustomers.map((c, idx) => (
 
-            <div
-              key={idx}
-              className="p-4 border-b"
-            >
+            <Link
+key={idx}
+href={`/customers/`}
+className="p-4 border-b block hover:bg-slate-50"
+>
 
               <div className="font-bold">
                 #{idx + 1} {c.customer_code}
@@ -158,9 +159,9 @@ export default function Dashboard() {
                 Revenue: RM {c.revenue}
               </div>
 
-            </div>
+            </Link>
 
-          ))}
+))}
 
         </div>
 
@@ -198,10 +199,11 @@ export default function Dashboard() {
             </h2>
 
             {topSources.map((s, idx) => (
-              <div
-                key={idx}
-                className="border-b py-2"
-              >
+              <Link
+key={idx}
+href="/top-sources"
+className="border-b py-2 block hover:bg-slate-50"
+>
                 <div className="font-bold">
                   #{idx + 1} {s.source}
                 </div>
@@ -213,8 +215,9 @@ export default function Dashboard() {
                 <div>
                   RM {s.purchaseCost}
                 </div>
-              </div>
-            ))}
+              </Link>
+
+))}
           </div>
 
         </div>
