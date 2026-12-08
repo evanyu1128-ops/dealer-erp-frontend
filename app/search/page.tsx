@@ -90,6 +90,72 @@ export default function SearchPage() {
 
           <div>
             <h2 className="font-bold text-lg mb-3">
+              Quotations
+            </h2>
+
+            {data.quotations?.map((q:any)=>(
+              <Link
+                key={q.id}
+                href={`/quotations/${q.id}`}
+              >
+                <div className="border rounded p-4 mb-2 hover:bg-gray-50 cursor-pointer">
+                  <div className="font-semibold">
+                    {q.quotation_no}
+                  </div>
+                  <div className="text-sm text-gray-500">
+                    {q.status}
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          <div>
+            <h2 className="font-bold text-lg mb-3">
+              Bookings
+            </h2>
+
+            {data.bookings?.map((b:any)=>(
+              <Link
+                key={b.id}
+                href={`/bookings/${b.id}`}
+              >
+                <div className="border rounded p-4 mb-2 hover:bg-gray-50 cursor-pointer">
+                  <div className="font-semibold">
+                    {b.booking_no}
+                  </div>
+                  <div className="text-sm text-gray-500">
+                    {b.status}
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          <div>
+            <h2 className="font-bold text-lg mb-3">
+              Sales Orders
+            </h2>
+
+            {data.salesOrders?.map((so:any)=>(
+              <Link
+                key={so.id}
+                href={`/sales-orders/${so.id}`}
+              >
+                <div className="border rounded p-4 mb-2 hover:bg-gray-50 cursor-pointer">
+                  <div className="font-semibold">
+                    {so.sales_order_no}
+                  </div>
+                  <div className="text-sm text-gray-500">
+                    {so.status}
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          <div>
+            <h2 className="font-bold text-lg mb-3">
               Invoices
             </h2>
 
