@@ -33,7 +33,7 @@ useEffect(() => {
         },
       },
     )
-      .then(r => r.json())
+      
       .then(setData);
 
   }, [params]);

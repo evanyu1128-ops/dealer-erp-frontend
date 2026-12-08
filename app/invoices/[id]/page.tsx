@@ -26,7 +26,7 @@ function InvoiceDetails() {
         },
       },
     )
-      .then(r => r.json())
+      
       .then(setInvoice);
 
   }, [params]);

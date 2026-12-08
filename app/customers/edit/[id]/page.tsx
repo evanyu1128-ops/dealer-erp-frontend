@@ -26,7 +26,7 @@ function EditCustomerForm() {
         },
       },
     )
-      .then(r => r.json())
+      
       .then(setData);
 
   }, [params]);

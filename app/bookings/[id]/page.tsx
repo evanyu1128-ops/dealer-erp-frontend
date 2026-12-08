@@ -26,7 +26,7 @@ function BookingDetails() {
         },
       },
     )
-      .then(r => r.json())
+      
       .then(setBooking);
 
   }, [params]);

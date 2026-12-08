@@ -26,7 +26,7 @@ function SalesOrderDetails() {
         },
       },
     )
-      .then(r => r.json())
+      
       .then(setOrder);
 
   }, [params]);

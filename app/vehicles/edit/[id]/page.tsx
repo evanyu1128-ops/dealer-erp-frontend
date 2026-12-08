@@ -24,7 +24,7 @@ export default function EditVehicle() {
         },
       },
     )
-      .then(r => r.json())
+      
       .then(setData);
 
   }, [params]);

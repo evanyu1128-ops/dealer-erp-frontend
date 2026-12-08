@@ -27,7 +27,7 @@ function CustomerTimeline() {
         },
       },
     )
-      .then(r => r.json())
+      
       .then(setData);
 
   }, [params]);

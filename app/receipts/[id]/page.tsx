@@ -27,7 +27,7 @@ function ReceiptDetails() {
     },
    },
   )
-   .then(r => r.json())
+   
    .then(setReceipt);
 
  }, [params]);

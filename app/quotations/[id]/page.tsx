@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import NavBar from '../../../components/NavBar';
 import { apiFetch } from '../../../lib/api';
+import { apiFetchJson } from '../../../lib/apiJson';
 
 function QuotationDetails() {
 
@@ -15,10 +16,10 @@ function QuotationDetails() {
 
   useEffect(() => {
 
-    apiFetch(
+    apiFetchJson(
       `https://dealer-erp-production.up.railway.app/quotations/${params.id}`,
     )
-      .then(r => r.json())
+      
       .then(setQuotation);
 
   }, [params]);
