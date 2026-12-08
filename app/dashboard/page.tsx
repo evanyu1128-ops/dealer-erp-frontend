@@ -1,174 +1,156 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
 import NavBar from '../../components/NavBar';
-import { apiFetch } from '../../lib/api';
 
 export default function Dashboard() {
 
- const [data,setData] = useState<any>(null);
- const [topCustomers,setTopCustomers] = useState<any[]>([]);
- const [topVehicles,setTopVehicles] = useState<any[]>([]);
- const [topSources,setTopSources] = useState<any[]>([]);
- const [complianceCount,setComplianceCount] = useState(0);
+  const [report, setReport] =
+    useState<any>(null);
 
- useEffect(() => {
+  const [vehicles, setVehicles] =
+    useState<any[]>([]);
 
-  apiFetch(
-   'https://dealer-erp-production.up.railway.app/reports/collections-dashboard'
-  )
-   .then(r => r.json())
-   .then(setData);
+  const [jobs, setJobs] =
+    useState<any[]>([]);
 
-  apiFetch(
-   'https://dealer-erp-production.up.railway.app/reports/top-customers'
-  )
-   .then(r => r.json())
-   .then(r => setTopCustomers(r.slice(0,5)));
+  const [quotations, setQuotations] =
+    useState<any[]>([]);
 
-  apiFetch(
-   'https://dealer-erp-production.up.railway.app/reports/top-vehicles'
-  )
-   .then(r => r.json())
-   .then(r => setTopVehicles(r.slice(0,5)));
+  useEffect(() => {
 
-  apiFetch(
-   'https://dealer-erp-production.up.railway.app/reports/top-sources'
-  )
-   .then(r => r.json())
-   .then(r => setTopSources(r.slice(0,5)));
+    const token =
+      localStorage.getItem('token');
 
-  fetch('http://localhost:3002/compliance/alerts')
-   .then(r=>r.json())
-   .then(r=>setComplianceCount(r.length));
+    fetch(
+      'https://dealer-erp-production.up.railway.app/reports/management-dashboard',
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      },
+    )
+      .then((r) => r.json())
+      .then(setReport);
 
- }, []);
+    fetch(
+      'https://dealer-erp-production.up.railway.app/vehicles',
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      },
+    )
+      .then((r) => r.json())
+      .then(setVehicles);
 
- if (!data)
-  return <div className="p-10">Loading...</div>;
+    fetch(
+      'https://dealer-erp-production.up.railway.app/job-cards',
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      },
+    )
+      .then((r) => r.json())
+      .then(setJobs);
 
- return (
- <>
-  <NavBar />
+    fetch(
+      'https://dealer-erp-production.up.railway.app/quotations',
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      },
+    )
+      .then((r) => r.json())
+      .then(setQuotations);
 
-  <main className="p-10 min-h-screen bg-slate-50">
+  }, []);
 
-   <h1 className="text-4xl font-bold mb-8">
-    Executive Dashboard
-   </h1>
-
-   <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-
-    <div className="bg-white p-6 rounded shadow">
-     <div>Revenue</div>
-     <div className="text-2xl font-bold">
-      RM {data.revenue}
-     </div>
-    </div>
-
-    <div className="bg-green-50 p-6 rounded shadow">
-     <div>Paid</div>
-     <div className="text-2xl font-bold text-green-700">
-      RM {data.paid}
-     </div>
-    </div>
-
-    <div className="bg-red-50 p-6 rounded shadow">
-     <div>Outstanding</div>
-     <div className="text-2xl font-bold text-red-700">
-      RM {data.outstanding}
-     </div>
-    </div>
-
-    <div className="bg-blue-50 p-6 rounded shadow">
-     <div>Collection %</div>
-     <div className="text-2xl font-bold">
-      {data.collectionRate}%
-     </div>
-    </div>
-
-    <div className="bg-white p-6 rounded shadow">
-     <div>Invoices</div>
-     <div className="text-2xl font-bold">
-      {data.invoiceCount}
-     </div>
-    </div>
-
-    <div className="bg-white p-6 rounded shadow">
-     <div>Receipts</div>
-     <div className="text-2xl font-bold">
-      {data.receiptCount}
-     </div>
-    </div>
-
-   
-    <div className="bg-orange-50 p-6 rounded shadow">
-     <div>Compliance Alerts</div>
-     <div className="text-2xl font-bold text-orange-600">
-      {complianceCount}
-     </div>
-    </div>
-
-   </div>
-
-   <h2 className="text-2xl font-bold mb-4">
-    Top 5 Customers
-   </h2>
-
-   <div className="bg-white rounded shadow mb-8">
-    {topCustomers.map((c,idx)=>(
-     <div key={idx} className="p-4 border-b">
-      <div className="font-bold">
-       #{idx+1} {c.customer_code}
+  if (!report)
+    return (
+      <div className="p-10">
+        Loading dashboard...
       </div>
-      <div>{c.name}</div>
-      <div className="text-green-600">
-       Revenue: RM {c.revenue}
-      </div>
-     </div>
-    ))}
-   </div>
+    );
 
-   <div className="grid md:grid-cols-2 gap-8 mb-8">
+  return (
+    <>
+      <NavBar />
 
-    <div className="bg-white rounded shadow p-4">
-     <h2 className="text-2xl font-bold mb-4">
-      Top 5 Vehicles
-     </h2>
+      <main className="p-10 min-h-screen bg-gray-100">
 
-     {topVehicles.map((v,idx)=>(
-      <div key={idx} className="border-b py-2">
-       <div className="font-bold">
-        #{idx+1} {v.stock_no}
-       </div>
-       <div>{v.registration_no}</div>
-       <div className="text-green-600">
-        RM {v.profit}
-       </div>
-      </div>
-     ))}
-    </div>
+        <h1 className="text-4xl font-bold mb-8">
+          Wangsa Auto Trading ERP
+        </h1>
 
-    <div className="bg-white rounded shadow p-4">
-     <h2 className="text-2xl font-bold mb-4">
-      Top Sources
-     </h2>
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
 
-     {topSources.map((s,idx)=>(
-      <div key={idx} className="border-b py-2">
-       <div className="font-bold">
-        #{idx+1} {s.source}
-       </div>
-       <div>Vehicles: {s.vehicles}</div>
-       <div>RM {s.purchaseCost}</div>
-      </div>
-     ))}
-    </div>
+          <div className="bg-white p-6 rounded shadow">
+            <h2 className="font-bold">
+              Vehicles
+            </h2>
 
-   </div>
+            <p className="text-4xl">
+              {vehicles.length}
+            </p>
+          </div>
 
-  </main>
- </>
- );
+          <div className="bg-white p-6 rounded shadow">
+            <h2 className="font-bold">
+              Workshop Jobs
+            </h2>
+
+            <p className="text-4xl">
+              {jobs.length}
+            </p>
+          </div>
+
+          <div className="bg-white p-6 rounded shadow">
+            <h2 className="font-bold">
+              Quotations
+            </h2>
+
+            <p className="text-4xl">
+              {quotations.length}
+            </p>
+          </div>
+
+          <div className="bg-white p-6 rounded shadow">
+            <h2 className="font-bold">
+              Purchase Cost
+            </h2>
+
+            <p className="text-2xl">
+              RM {report.purchase_cost}
+            </p>
+          </div>
+
+          <div className="bg-white p-6 rounded shadow">
+            <h2 className="font-bold">
+              Gross Profit
+            </h2>
+
+            <p className="text-2xl text-green-600">
+              RM {report.gross_profit}
+            </p>
+          </div>
+
+          <div className="bg-white p-6 rounded shadow">
+            <h2 className="font-bold">
+              Vehicles Delivered
+            </h2>
+
+            <p className="text-4xl">
+              {report.vehicles_delivered}
+            </p>
+          </div>
+
+        </div>
+
+      </main>
+
+    </>
+  );
 }
