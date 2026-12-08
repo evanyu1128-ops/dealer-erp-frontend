@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
 export default function SearchPage() {
@@ -26,69 +27,91 @@ export default function SearchPage() {
   }, [query]);
 
   return (
-    <div className="p-6">
+    <div className="p-6 max-w-7xl mx-auto">
 
-      <h1 className="text-2xl font-bold mb-4">
+      <h1 className="text-3xl font-bold mb-6">
         Universal Search
       </h1>
 
       <input
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        placeholder="BLA1234, CUST0001, INV0001..."
-        className="border rounded p-3 w-full"
+        placeholder="Vehicle, Customer, Invoice..."
+        className="border rounded-lg p-4 w-full mb-6"
       />
 
       {data && (
 
-        <div className="mt-6 space-y-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
 
           <div>
-            <h2 className="font-bold">
+            <h2 className="font-bold text-lg mb-3">
               Vehicles
             </h2>
 
             {data.vehicles?.map((v:any)=>(
-              <div
+              <Link
                 key={v.id}
-                className="border p-3 rounded mt-2"
+                href={`/vehicles/${v.id}`}
               >
-                {v.registration_no} | {v.stock_no}
-              </div>
+                <div className="border rounded p-4 mb-2 hover:bg-gray-50 cursor-pointer">
+                  <div className="font-semibold">
+                    {v.registration_no}
+                  </div>
+                  <div className="text-sm text-gray-500">
+                    {v.stock_no}
+                  </div>
+                </div>
+              </Link>
             ))}
           </div>
 
           <div>
-            <h2 className="font-bold">
+            <h2 className="font-bold text-lg mb-3">
               Customers
             </h2>
 
             {data.customers?.map((c:any)=>(
-              <div
+              <Link
                 key={c.id}
-                className="border p-3 rounded mt-2"
+                href={`/customers/${c.id}`}
               >
-                {c.customer_code} | {c.name}
-              </div>
+                <div className="border rounded p-4 mb-2 hover:bg-gray-50 cursor-pointer">
+                  <div className="font-semibold">
+                    {c.name}
+                  </div>
+                  <div className="text-sm text-gray-500">
+                    {c.customer_code}
+                  </div>
+                </div>
+              </Link>
             ))}
           </div>
 
           <div>
-            <h2 className="font-bold">
+            <h2 className="font-bold text-lg mb-3">
               Invoices
             </h2>
 
             {data.invoices?.map((i:any)=>(
-              <div
+              <Link
                 key={i.id}
-                className="border p-3 rounded mt-2"
+                href={`/invoices/${i.id}`}
               >
-                {i.invoice_no}
-              </div>
+                <div className="border rounded p-4 mb-2 hover:bg-gray-50 cursor-pointer">
+                  <div className="font-semibold">
+                    {i.invoice_no}
+                  </div>
+                  <div className="text-sm text-gray-500">
+                    {i.status}
+                  </div>
+                </div>
+              </Link>
             ))}
           </div>
 
         </div>
+
       )}
 
     </div>
