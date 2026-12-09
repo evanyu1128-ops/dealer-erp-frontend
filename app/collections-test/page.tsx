@@ -13,7 +13,25 @@ export default function CollectionsTest() {
     apiFetch(
       'https://dealer-erp-production.up.railway.app/reports/collections-dashboard'
     )
-      .then(r => r.json())
+      .then(async r => {
+  const text = await r.text();
+
+  if (!r.ok) {
+    throw new Error(
+      `API ${r.status}: ${text.slice(0, 300)}`
+    );
+  }
+
+  if (!text.trim()) {
+    throw new Error('Empty API response');
+  }
+
+  try {
+    return JSON.parse(text);
+  } catch {
+    throw new Error('Invalid API JSON response');
+  }
+})
       .then(setData)
       .catch(console.error);
 
