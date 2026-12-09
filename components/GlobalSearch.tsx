@@ -18,6 +18,7 @@ type SearchResponse = {
   bookings?: any[];
   salesOrders?: any[];
   invoices?: any[];
+ compliance?: any[];
 };
 
 export default function GlobalSearch() {
@@ -78,8 +79,13 @@ export default function GlobalSearch() {
 
       try {
         const response = await fetch(
-          `http://localhost:3002/search?q=${encodeURIComponent(query.trim())}`,
-          { signal: controller.signal }
+          `https://dealer-erp-production.up.railway.app/search?q=${encodeURIComponent(query.trim())}`,
+          {
+ signal: controller.signal,
+ headers: {
+   Authorization: `Bearer ${localStorage.getItem('token') || ''}`,
+ },
+}
         );
 
         if (!response.ok) {
@@ -127,6 +133,21 @@ export default function GlobalSearch() {
 
         add(data.invoices, 'Invoice', 'invoices',
             'invoice_no', 'status');
+
+ for (const record of data.compliance || []) {
+   results.push({
+     id: record.id,
+     title: String(
+       record.reference_no ||
+       record.compliance_type ||
+       'Compliance'
+     ),
+     subtitle: String(record.status || ''),
+     href: `/vehicles/${record.vehicle_id}`,
+     type: 'Compliance',
+   });
+ }
+
 
         setItems(results);
         setSelected(0);

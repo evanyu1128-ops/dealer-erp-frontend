@@ -11,6 +11,7 @@ function EditCustomerForm() {
 
   const [data,setData] =
     useState<any>(null);
+const [loadError,setLoadError] = useState('');
 
   useEffect(() => {
 
@@ -27,7 +28,37 @@ function EditCustomerForm() {
       },
     )
       
-      .then(setData);
+      .then(async response => {
+  if (!response.ok) {
+    const message = await response.text();
+    throw new Error(
+      `Customer API ${response.status}: ${message}`
+    );
+  }
+
+  const text = await response.text();
+
+  if (!text.trim()) {
+    throw new Error('Empty customer API response');
+  }
+
+  return JSON.parse(text);
+})
+.then(result => {
+  if (!result || typeof result !== 'object') {
+    throw new Error('Invalid customer response');
+  }
+
+  setData(result);
+})
+.catch(error => {
+  console.error('Customer loading failed:', error);
+  setLoadError(
+    error instanceof Error
+      ? error.message
+      : 'Unable to load customer'
+  );
+});
 
   }, [params]);
 
@@ -59,8 +90,21 @@ function EditCustomerForm() {
       `/customers/${params.id}`;
   }
 
-  if (!data)
-    return (
+  if (loadError)
+return (
+  <div className="p-10">
+    <NavBar />
+    <p className="mt-6 text-red-600">
+      {loadError}
+    </p>
+    <a href="/customers" className="text-blue-600">
+      Back to Customers
+    </a>
+  </div>
+);
+
+if (!data)
+return (
       <div className="p-10">
         Loading...
       </div>

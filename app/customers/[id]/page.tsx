@@ -12,6 +12,7 @@ function CustomerTimeline() {
 
   const [data,setData] =
     useState<any>(null);
+const [loadError,setLoadError] = useState('');
 
   useEffect(() => {
 
@@ -28,18 +29,72 @@ function CustomerTimeline() {
       },
     )
       
-      .then(setData);
+      .then(async response => {
+  if (!response.ok) {
+    const message = await response.text();
+    throw new Error(
+      `Customer API ${response.status}: ${message}`
+    );
+  }
+
+  const text = await response.text();
+
+  if (!text.trim()) {
+    throw new Error('Empty customer API response');
+  }
+
+  return JSON.parse(text);
+})
+.then(result => {
+  if (!result || typeof result !== 'object') {
+    throw new Error('Invalid customer response');
+  }
+
+  setData(result);
+})
+.catch(error => {
+  console.error('Customer loading failed:', error);
+  setLoadError(
+    error instanceof Error
+      ? error.message
+      : 'Unable to load customer'
+  );
+});
 
   }, [params]);
 
-  if (!data)
-    return (
+  if (loadError)
+return (
+  <div className="p-10">
+    <NavBar />
+    <p className="mt-6 text-red-600">
+      {loadError}
+    </p>
+    <a href="/customers" className="text-blue-600">
+      Back to Customers
+    </a>
+  </div>
+);
+
+if (!data)
+return (
       <div className="p-10">
         Loading...
       </div>
     );
 
-  const customer =
+  if (!data.customer)
+return (
+  <div className="p-10">
+    <NavBar />
+    <p>Customer record not found.</p>
+    <a href="/customers" className="text-blue-600">
+      Back to Customers
+    </a>
+  </div>
+);
+
+const customer =
     data.customer;
 
   const revenue =
@@ -82,7 +137,7 @@ function CustomerTimeline() {
       <main className="p-10 min-h-screen bg-gray-100">
 
         <h1 className="text-4xl font-bold">
-          {customer.customer_code}
+          {customer?.customer_code}
         </h1>
 
         <h2 className="text-2xl mb-6">
