@@ -5,6 +5,45 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import NavBar from '../../../components/NavBar';
+import VehicleLifecycleTimeline from '../../../components/VehicleLifecycleTimeline';
+
+
+const formatRM = (value: unknown) => {
+  if (value === null || value === undefined || value === '') {
+    return 'Not recorded';
+  }
+
+  const amount = Number(value);
+
+  if (!Number.isFinite(amount)) {
+    return 'Not recorded';
+  }
+
+  return `RM ${amount.toLocaleString('en-MY', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`;
+};
+
+
+const complianceExpiryStatus = (value: unknown) => {
+  if (!value) return 'NOT_RECORDED';
+
+  const expiry = new Date(String(value));
+
+  if (Number.isNaN(expiry.getTime())) {
+    return 'INVALID_DATE';
+  }
+
+  const days = Math.ceil(
+    (expiry.getTime() - Date.now()) / 86400000
+  );
+
+  if (days < 0) return 'EXPIRED';
+  if (days <= 30) return 'EXPIRING_SOON';
+
+  return 'VALID';
+};
 
 function VehicleDetails() {
 
@@ -14,10 +53,89 @@ function VehicleDetails() {
 const [data,setData] =
 
  useState<any>(null);
+ const [loadError,setLoadError] = useState('');
 
  const [complianceData,setComplianceData] =
 
  useState<any[]>([]);
+ const [lifecycleData,setLifecycleData] = useState<any>(null);
+ const [lifecycleLoading,setLifecycleLoading] = useState(true);
+ const [lifecycleError,setLifecycleError] = useState('');
+
+
+
+useEffect(() => {
+  let active = true;
+
+  async function loadCompliance() {
+ setLifecycleLoading(true);
+ setLifecycleError('');
+ setLifecycleData(null);
+ setComplianceData([]);
+    try {
+      const token = localStorage.getItem('token');
+
+      const response = await fetch(
+        `https://dealer-erp-production.up.railway.app/vehicles/${params.id}/lifecycle`,
+        {
+          headers: {
+            Authorization: `Bearer ${token || ''}`,
+          },
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error(
+          `Compliance lifecycle API ${response.status}`
+        );
+      }
+
+      const result = await response.json();
+
+      if (!active) return;
+
+      const records = Array.isArray(result.timeline)
+        ? result.timeline
+            .filter((event: any) =>
+              ['INSURANCE', 'ROAD_TAX', 'PUSPAKOM']
+                .includes(event.type)
+            )
+            .map((event: any) => ({
+              compliance_type: event.type,
+              reference_no: event.reference,
+              status: event.status,
+              expiry_date: event.expiry_date || null,
+            }))
+        : [];
+
+      setComplianceData(records);
+ setLifecycleData(result);
+ setLifecycleLoading(false);
+ setLifecycleError('');
+
+    } catch (error) {
+      console.error(
+        'Vehicle compliance loading failed:',
+        error
+      );
+ if (active) {
+   setLifecycleError(
+     error instanceof Error
+       ? error.message
+       : 'Unable to load lifecycle'
+   );
+   setLifecycleLoading(false);
+ }
+
+    }
+  }
+
+  if (params.id) loadCompliance();
+
+  return () => {
+    active = false;
+  };
+}, [params.id]);
 
 useEffect(() => {
 
@@ -34,12 +152,53 @@ useEffect(() => {
       },
     )
       
-      .then(setData);
+      .then(async response => {
+  if (!response.ok) {
+    const message = await response.text();
+    throw new Error(
+      `Vehicle API ${response.status}: ${message}`
+    );
+  }
+
+  const text = await response.text();
+
+  if (!text.trim()) {
+    throw new Error('Empty vehicle API response');
+  }
+
+  return JSON.parse(text);
+})
+.then(result => {
+  if (!result || typeof result !== 'object') {
+    throw new Error('Invalid vehicle response');
+  }
+
+  setData(result);
+})
+.catch(error => {
+  console.error('Vehicle loading failed:', error);
+  setLoadError(
+    error instanceof Error
+      ? error.message
+      : 'Unable to load vehicle'
+  );
+});
 
   }, [params]);
 
-  if (!data)
-    return (
+  if (loadError)
+ return (
+ <div className="p-10">
+ <NavBar />
+ <p className="mt-6 text-red-600">{loadError}</p>
+ <Link href="/vehicles" className="text-blue-600">
+ Back to Vehicles
+ </Link>
+ </div>
+ );
+
+ if (!data)
+ return (
       <div className="p-10">
         Loading...
       </div>
@@ -202,17 +361,19 @@ data.delivery_no
 
           <p>
             Paid:
-            RM {data.paid}
+            {formatRM(data.paid)}
           </p>
 
           <p>
             Outstanding:
-            RM {data.outstanding}
+            {data.invoice_no
+ ? formatRM(data.outstanding)
+ : 'Not applicable (no invoice)'}
           </p>
 
           <p>
             Current Stage:
-            {data.current_stage}
+            {data.current_stage || 'Not recorded'}
           </p>
 
         </div>
@@ -238,7 +399,14 @@ data.delivery_no
 
  <tbody>
 
- {complianceData.map((c:any,idx:number)=>(
+ {complianceData.length === 0 && (
+      <tr>
+        <td colSpan={4} className="py-3 text-gray-500">
+          No compliance records available.
+        </td>
+      </tr>
+    )}
+    {complianceData.map((c:any,idx:number)=>(
 
  <tr
   key={idx}
@@ -256,6 +424,23 @@ data.delivery_no
  <td>
  {c.status}
  </td>
+    <td>
+      {c.expiry_date
+ ? new Date(c.expiry_date).toLocaleDateString('en-MY')
+ : 'Not recorded'}
+
+ <span className={`ml-2 text-xs font-semibold ${
+   complianceExpiryStatus(c.expiry_date) === 'EXPIRED'
+     ? 'text-red-700'
+     : complianceExpiryStatus(c.expiry_date) === 'EXPIRING_SOON'
+       ? 'text-amber-700'
+       : complianceExpiryStatus(c.expiry_date) === 'VALID'
+         ? 'text-green-700'
+         : 'text-gray-500'
+ }`}>
+   {complianceExpiryStatus(c.expiry_date).replaceAll('_', ' ')}
+ </span>
+    </td>
 
  </tr>
 
@@ -268,7 +453,13 @@ data.delivery_no
  </div>
 
 
- <div className="bg-white p-6 rounded shadow">
+ <VehicleLifecycleTimeline
+ data={lifecycleData}
+ loading={lifecycleLoading}
+ error={lifecycleError}
+/>
+
+<div className="bg-white p-6 rounded shadow">
 
           <h2 className="text-xl font-bold mb-4">
             Vehicle Journey
