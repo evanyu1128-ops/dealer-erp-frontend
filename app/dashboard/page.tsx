@@ -49,9 +49,23 @@ export default function Dashboard() {
  .then(r => r.json())
  .then(r => setVehicleCount(r.length));
 
- apiFetch('http://localhost:3002/compliance/alerts')
- .then(r => r.json())
- .then(r => setComplianceAlerts(r.length))
+ // wat-optional-compliance-v1612
+ fetch(
+   'https://dealer-erp-production.up.railway.app/compliance/alerts',
+   {
+     headers: {
+       Authorization:
+         `Bearer ${localStorage.getItem('token') || ''}`,
+     },
+   },
+ )
+ .then(r => {
+   if (!r.ok) return [];
+   return r.json();
+ })
+ .then(r => setComplianceAlerts(
+   Array.isArray(r) ? r.length : 0
+ ))
  .catch(() => setComplianceAlerts(0));
 
   }, []);
